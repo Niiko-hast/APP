@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#070a10">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self' wss://app-cipher.onrender.com; img-src 'self' data: blob:; media-src 'self' data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; manifest-src 'self'; worker-src 'self';">
   <meta name="description" content="Comunicación Criptográfica Multicapa Cero Rastro">
   <title>CIPHER // Quantum Fortified</title>
   <link rel="manifest" href="./manifest.json">
@@ -675,6 +677,9 @@
     const MAX_MSGS_PER_WINDOW = 60;
     const RATE_WINDOW_MS = 3000;
     const MAX_PACKET_AGE_MS = 5 * 60 * 1000; // 5 min anti-replay
+    const MAX_AUTH_PACKET_AGE_MS = 2 * 60 * 1000; // 2 min handshake/respuestas
+    const MAX_PENDING_TRANSFERS = 20;
+    const MAX_CHUNKS_PER_TRANSFER = 120;
     const DB_NAME = 'CIPHER_VAULT_DB';
     const DB_STORE = 'vault_store';
 
@@ -716,6 +721,21 @@
 
     function isFreshTimestamp(ts) {
       return typeof ts === 'number' && Number.isFinite(ts) && Math.abs(Date.now() - ts) <= MAX_PACKET_AGE_MS;
+    }
+
+    function isFreshAuthTimestamp(ts) {
+      return typeof ts === 'number' && Number.isFinite(ts) && Math.abs(Date.now() - ts) <= MAX_AUTH_PACKET_AGE_MS;
+    }
+
+    function pruneChunkAssembler() {
+      const now = Date.now();
+      for (const [id, entry] of chunkAssembler.entries()) {
+        if (!entry || entry.expiresAt <= now) chunkAssembler.delete(id);
+      }
+      while (chunkAssembler.size > MAX_PENDING_TRANSFERS) {
+        const oldestKey = chunkAssembler.keys().next().value;
+        chunkAssembler.delete(oldestKey);
+      }
     }
 
     function openVaultDB() {
@@ -1241,6 +1261,7 @@
 
     async function handleIncomingPacket(rawPacket, sourceVia) {
       try {
+        pruneChunkAssembler();
         if (!rawPacket || typeof rawPacket !== 'object') return;
         const serialized = JSON.stringify(rawPacket);
         if (serialized.length > MAX_PACKET_BYTES) return;
@@ -1261,12 +1282,21 @@
         }
         if (!myCode || !masterKey || targetUpper !== myCode) return;
 
+        if (rawPacket.type === 'key_exchange') {
+          if (!isFreshAuthTimestamp(rawPacket.ts)) return;
+          if (rawPacket.pubBundle?.signPub && rawPacket.pubBundle?.ecdhPub) {
+            if (await verifyPacketSig(rawPacket, rawPacket.pubBundle.signPub)) {
+              if (await registerPeerBundle(senderUpper, rawPacket.pubBundle)) await saveLocalChats();
+            }
+          }
+          return;
+        }
+
         if (rawPacket.pubBundle?.signPub && rawPacket.pubBundle?.ecdhPub) {
           if (await verifyPacketSig(rawPacket, rawPacket.pubBundle.signPub)) {
             if (await registerPeerBundle(senderUpper, rawPacket.pubBundle)) await saveLocalChats();
           }
         }
-        if (rawPacket.type === 'key_exchange') return;
 
         const knownPeer = peerPubRegistry[senderUpper];
         if (knownPeer?.signPub && rawPacket.sig && !(await verifyPacketSig(rawPacket, knownPeer.signPub))) return;
@@ -1315,6 +1345,7 @@
           return;
         }
         if (rawPacket.type === 'chat_response') {
+          if (!isFreshAuthTimestamp(rawPacket.ts)) return;
           if (rawPacket.accepted) {
             approvedChats.add(senderUpper); ensureChatExists(senderUpper); chatsData[senderUpper].approved = true;
             await sendKeyExchange(senderUpper); await saveLocalChats(); renderChatList();
@@ -1329,12 +1360,16 @@
         }
         if (rawPacket.type === 'media_chunk') {
           if (!isFreshTimestamp(rawPacket.ts)) return;
+          pruneChunkAssembler();
           const chunkObj = await decryptWithSessionKey(rawPacket.payload, senderUpper, `${senderUpper}|${targetUpper}|media_chunk|${rawPacket.pktId}|${rawPacket.ts}`);
           const { transferId, index, total, part, meta } = chunkObj;
+          if (!transferId || !Number.isInteger(total) || total < 1 || total > MAX_CHUNKS_PER_TRANSFER || !Number.isInteger(index) || index < 0 || index >= total) return;
           let entry = chunkAssembler.get(transferId);
           if (!entry) {
             entry = { meta, total, chunks: new Array(total), received: 0, expiresAt: Date.now() + 120_000 };
             chunkAssembler.set(transferId, entry);
+          } else if (entry.total !== total) {
+            return;
           }
           if (!entry.chunks[index]) {
             entry.chunks[index] = part;
