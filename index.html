@@ -49,20 +49,11 @@
       gap: 6px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
+    .brand { display: flex; align-items: center; gap: 6px; }
     .brand svg { width: 20px; height: 20px; flex-shrink: 0; }
     .brand h1 { font-size: 0.92rem; letter-spacing: 1px; color: var(--cyan); }
 
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
+    .header-right { display: flex; align-items: center; gap: 4px; }
 
     .btn-header {
       background: rgba(0, 243, 255, 0.08);
@@ -89,12 +80,7 @@
     .status-badge.connecting { border-color: var(--warning); color: var(--warning); background: rgba(245, 158, 11, 0.1); }
     .status-badge.connected { border-color: var(--emerald); color: var(--emerald); background: rgba(16, 185, 129, 0.1); }
 
-    .view-screen {
-      flex: 1;
-      display: none;
-      flex-direction: column;
-      overflow: hidden;
-    }
+    .view-screen { flex: 1; display: none; flex-direction: column; overflow: hidden; }
     .view-screen.active { display: flex; }
 
     .auth-container {
@@ -149,13 +135,7 @@
       margin-top: 12px;
     }
 
-    .home-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-      gap: 6px;
-    }
+    .home-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 6px; }
     .home-header span { font-size: 0.68rem; color: var(--cyan); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .btn-new-chat {
       background: var(--bg-panel);
@@ -261,7 +241,7 @@
       gap: 6px;
     }
     .chat-title-wrap { display: flex; flex-direction: column; align-items: center; }
-    .typing-indicator { font-size: 0.58rem; color: var(--emerald); height: 12px; }
+    .typing-indicator { font-size: 0.56rem; color: var(--emerald); height: 12px; }
 
     .btn-back {
       background: transparent;
@@ -324,37 +304,12 @@
       margin-bottom: 4px;
     }
 
-    .msg-toolbar {
-      display: flex;
-      gap: 6px;
-      margin-top: 4px;
-      font-size: 0.65rem;
-      opacity: 0.85;
-      flex-wrap: wrap;
-    }
-    .msg-tool-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      cursor: pointer;
-      padding: 0 2px;
-    }
+    .msg-toolbar { display: flex; gap: 6px; margin-top: 4px; font-size: 0.65rem; opacity: 0.85; flex-wrap: wrap; }
+    .msg-tool-btn { background: transparent; border: none; color: var(--text-muted); cursor: pointer; padding: 0 2px; }
     .msg-tool-btn:hover { color: var(--cyan); }
 
-    .msg-reactions {
-      display: flex;
-      gap: 4px;
-      flex-wrap: wrap;
-      margin-top: 4px;
-    }
-    .reaction-chip {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1px 6px;
-      font-size: 0.65rem;
-      color: var(--text-main);
-    }
+    .msg-reactions { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+    .reaction-chip { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 10px; padding: 1px 6px; font-size: 0.65rem; color: var(--text-main); }
 
     .msg-meta { font-size: 0.55rem; display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; color: var(--text-muted); }
     .msg-media img { max-width: 100%; max-height: 220px; border-radius: 4px; margin-top: 4px; cursor: zoom-in; }
@@ -425,12 +380,7 @@
       position: relative;
       padding: 8px;
     }
-    .editor-stage img, .editor-stage video {
-      max-width: 100%;
-      max-height: 100%;
-      border-radius: 6px;
-      transition: transform 0.15s ease, filter 0.15s ease;
-    }
+    .editor-stage img, .editor-stage video { max-width: 100%; max-height: 100%; border-radius: 6px; transition: transform 0.15s ease, filter 0.15s ease; }
     .controls-panel {
       background: var(--bg-panel);
       border: 1px solid var(--border);
@@ -441,16 +391,8 @@
       gap: 10px;
       font-size: 0.72rem;
     }
-    .setting-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 4px 0;
-    }
-    .setting-row select, .setting-row input[type="checkbox"], .setting-row input[type="text"] {
-      accent-color: var(--cyan);
-    }
+    .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 0; }
+    .setting-row select, .setting-row input[type="checkbox"], .setting-row input[type="text"] { accent-color: var(--cyan); }
     .setting-row select, .setting-row input[type="text"] {
       background: var(--bg-main);
       border: 1px solid var(--border);
@@ -459,39 +401,11 @@
       border-radius: 4px;
       font-size: 0.72rem;
     }
-    .slider-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
+    .slider-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .slider-row input[type="range"] { flex: 1; accent-color: var(--cyan); }
-    .editor-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .btn-sec {
-      flex: 1;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 8px;
-      border-radius: 5px;
-      font-size: 0.72rem;
-      cursor: pointer;
-    }
-    .btn-pri {
-      flex: 1;
-      background: linear-gradient(90deg, #00c6ff 0%, #0072ff 100%);
-      border: none;
-      color: #070a10;
-      padding: 8px;
-      border-radius: 5px;
-      font-size: 0.75rem;
-      font-weight: bold;
-      cursor: pointer;
-    }
+    .editor-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-sec { flex: 1; background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text-main); padding: 8px; border-radius: 5px; font-size: 0.72rem; cursor: pointer; }
+    .btn-pri { flex: 1; background: linear-gradient(90deg, #00c6ff 0%, #0072ff 100%); border: none; color: #070a10; padding: 8px; border-radius: 5px; font-size: 0.75rem; font-weight: bold; cursor: pointer; }
     .suggest-textarea {
       width: 100%;
       flex: 1;
@@ -563,7 +477,7 @@
       </div>
 
       <div class="chat-messages" id="chatMessages">
-        <div class="message system">Canal seguro cifrado (ECDH + AES-GCM + Firma ECDSA).</div>
+        <div class="message system">Canal seguro cifrado (ECDH + AES-256-GCM + AAD + ECDSA).</div>
       </div>
 
       <div class="reply-banner" id="replyBanner">
@@ -719,11 +633,11 @@
 
   <script>
     const WS_URL = 'wss://app-cipher.onrender.com';
-    // Reemplaza este valor por tu código CIPHER-XXXXXX real como creador para recibir ayuda y sugerencias
     const CREATOR_SUPPORT_CODE = 'CIPHER-CREATOR';
     const MESH_CHANNEL_NAME = 'CIPHER_MESH_V1';
-    const RTC_CONFIG = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
+    const RTC_CONFIG = { iceServers: [] }; // Sin STUN externo para evitar fuga de IP
     const MAX_PACKET_BYTES = 1_500_000;
+    const MAX_RAW_MEDIA_BYTES = 1_100_000;
     const MAX_MSGS_PER_WINDOW = 25;
     const RATE_WINDOW_MS = 3000;
     const DB_NAME = 'CIPHER_VAULT_DB';
@@ -731,163 +645,46 @@
 
     const I18N = {
       es: {
-        suggest: '💡 Ayuda/Sug.',
-        settings: '⚙️ Ajustes',
-        authTitle: 'ACCESO BLINDADO',
+        suggest: '💡 Ayuda/Sug.', settings: '⚙️ Ajustes', authTitle: 'ACCESO BLINDADO',
         authDesc: 'Introduce tu Clave Maestra para desbloquear tu identidad criptográfica.',
-        keyPlaceholder: 'Clave Maestra...',
-        enter: 'ACCEDER',
-        newChat: '+ Nuevo Chat',
-        searchPlaceholder: '🔍 Buscar CIPHER-ID...',
-        msgPlaceholder: 'Mensaje cifrado...',
-        send: 'ENVIAR',
-        killSwitch: 'PURGA TOTAL (KILL-SWITCH)',
-        settingsTitle: '⚙️ CONFIGURACIÓN',
-        lblLang: 'Idioma / Language:',
-        lblSuggestCode: 'Código creador / soporte:',
-        lblSound: 'Sonido de notificación:',
-        lblPrivacyBlur: 'Ocultar pantalla al salir:',
-        lblDefaultTimer: 'Autodestrucción por defecto:',
-        saveSettings: 'GUARDAR AJUSTES',
+        keyPlaceholder: 'Clave Maestra...', enter: 'ACCEDER', newChat: '+ Nuevo Chat',
+        searchPlaceholder: '🔍 Buscar CIPHER-ID...', msgPlaceholder: 'Mensaje cifrado...',
+        send: 'ENVIAR', killSwitch: 'PURGA TOTAL (KILL-SWITCH)', settingsTitle: '⚙️ CONFIGURACIÓN',
+        lblLang: 'Idioma / Language:', lblSuggestCode: 'Código creador / soporte:',
+        lblSound: 'Sonido de notificación:', lblPrivacyBlur: 'Ocultar pantalla al salir:',
+        lblDefaultTimer: 'Autodestrucción por defecto:', saveSettings: 'GUARDAR AJUSTES',
         savedToast: 'Ajustes guardados'
       },
       en: {
-        suggest: '💡 Help/Sug.',
-        settings: '⚙️ Settings',
-        authTitle: 'ARMORED ACCESS',
+        suggest: '💡 Help/Sug.', settings: '⚙️ Settings', authTitle: 'ARMORED ACCESS',
         authDesc: 'Enter your Master Key to unlock your cryptographic identity.',
-        keyPlaceholder: 'Master Key...',
-        enter: 'UNLOCK',
-        newChat: '+ New Chat',
-        searchPlaceholder: '🔍 Search CIPHER-ID...',
-        msgPlaceholder: 'Encrypted message...',
-        send: 'SEND',
-        killSwitch: 'TOTAL WIPE (KILL-SWITCH)',
-        settingsTitle: '⚙️ SETTINGS',
-        lblLang: 'Language / Idioma:',
-        lblSuggestCode: 'Creator / support code:',
-        lblSound: 'Notification sound:',
-        lblPrivacyBlur: 'Hide screen on background:',
-        lblDefaultTimer: 'Default self-destruct:',
-        saveSettings: 'SAVE SETTINGS',
+        keyPlaceholder: 'Master Key...', enter: 'UNLOCK', newChat: '+ New Chat',
+        searchPlaceholder: '🔍 Search CIPHER-ID...', msgPlaceholder: 'Encrypted message...',
+        send: 'SEND', killSwitch: 'TOTAL WIPE (KILL-SWITCH)', settingsTitle: '⚙️ SETTINGS',
+        lblLang: 'Language / Idioma:', lblSuggestCode: 'Creator / support code:',
+        lblSound: 'Notification sound:', lblPrivacyBlur: 'Hide screen on background:',
+        lblDefaultTimer: 'Default self-destruct:', saveSettings: 'SAVE SETTINGS',
         savedToast: 'Settings saved'
-      },
-      fr: {
-        suggest: '💡 Aide/Sug.',
-        settings: '⚙️ Réglages',
-        authTitle: 'ACCÈS BLINDÉ',
-        authDesc: 'Entrez votre Clé Maîtresse pour déverrouiller votre identité.',
-        keyPlaceholder: 'Clé Maîtresse...',
-        enter: 'ENTRER',
-        newChat: '+ Nouveau Chat',
-        searchPlaceholder: '🔍 Chercher CIPHER-ID...',
-        msgPlaceholder: 'Message chiffré...',
-        send: 'ENVOYER',
-        killSwitch: 'PURGE TOTALE (KILL-SWITCH)',
-        settingsTitle: '⚙️ RÉGLAGES',
-        lblLang: 'Langue :',
-        lblSuggestCode: 'Code créateur / support :',
-        lblSound: 'Son de notification :',
-        lblPrivacyBlur: 'Masquer en arrière-plan :',
-        lblDefaultTimer: 'Auto-destruction défaut :',
-        saveSettings: 'ENREGISTRER',
-        savedToast: 'Réglages enregistrés'
-      },
-      pt: {
-        suggest: '💡 Ajuda/Sug.',
-        settings: '⚙️ Ajustes',
-        authTitle: 'ACESSO BLINDADO',
-        authDesc: 'Digite sua Chave Mestra para desbloquear sua identidade.',
-        keyPlaceholder: 'Chave Mestra...',
-        enter: 'ENTRAR',
-        newChat: '+ Novo Chat',
-        searchPlaceholder: '🔍 Buscar CIPHER-ID...',
-        msgPlaceholder: 'Mensagem cifrada...',
-        send: 'ENVIAR',
-        killSwitch: 'PURGA TOTAL (KILL-SWITCH)',
-        settingsTitle: '⚙️ AJUSTES',
-        lblLang: 'Idioma :',
-        lblSuggestCode: 'Código criador / suporte :',
-        lblSound: 'Som de notificação :',
-        lblPrivacyBlur: 'Ocultar ao sair :',
-        lblDefaultTimer: 'Autodestruição padrão :',
-        saveSettings: 'SALVAR AJUSTES',
-        savedToast: 'Ajustes salvos'
-      },
-      de: {
-        suggest: '💡 Hilfe/Vor.',
-        settings: '⚙️ Einstellungen',
-        authTitle: 'GESICHERTER ZUGRIFF',
-        authDesc: 'Geben Sie Ihren Hauptschlüssel ein, um Ihre Identität zu entsperren.',
-        keyPlaceholder: 'Hauptschlüssel...',
-        enter: 'ÖFFNEN',
-        newChat: '+ Neuer Chat',
-        searchPlaceholder: '🔍 CIPHER-ID suchen...',
-        msgPlaceholder: 'Verschlüsselte Nachricht...',
-        send: 'SENDEN',
-        killSwitch: 'VOLLSTÄNDIGE LÖSCHUNG',
-        settingsTitle: '⚙️ EINSTELLUNGEN',
-        lblLang: 'Sprache:',
-        lblSuggestCode: 'Creator- / Support-Code:',
-        lblSound: 'Benachrichtigungston:',
-        lblPrivacyBlur: 'Im Hintergrund ausblenden:',
-        lblDefaultTimer: 'Standard-Selbstzerstörung:',
-        saveSettings: 'SPEICHERN',
-        savedToast: 'Einstellungen gespeichert'
       }
     };
 
-    let userSettings = {
-      lang: 'es',
-      suggestionsCode: CREATOR_SUPPORT_CODE,
-      sound: true,
-      privacyBlur: true,
-      defaultTimer: 0
-    };
-
-    let socket = null;
-    let meshChannel = null;
-    let masterKey = '';
-    let myCode = '';
-    let currentTarget = '';
-    let chatsData = {};
-    let approvedChats = new Set();
-    let blockedChats = new Set();
-    let pendingRequester = null;
-    let pendingIncomingMsg = null;
-    let audioCtx = null;
-    let replyingTo = null;
-    let mediaRecorder = null;
-    let audioChunks = [];
-    let isRecording = false;
-    let lastTypingSent = 0;
-    let typingTimeout = null;
-    let seenPackets = new Set();
-    let rtcPeers = new Map();
-    let senderRateMap = new Map();
-
-    let signKeyPair = null;
-    let ecdhKeyPair = null;
-    let mySignPubJwk = null;
-    let myEcdhPubJwk = null;
-    let peerPubRegistry = {};
-    let sessionAesKeys = new Map();
-
-    let draftMedia = { kind: null, rawDataUrl: null, rotation: 0 };
-    let currentViewerZoom = 1;
+    let userSettings = { lang: 'es', suggestionsCode: CREATOR_SUPPORT_CODE, sound: true, privacyBlur: true, defaultTimer: 0 };
+    let socket = null, meshChannel = null, masterKey = '', myCode = '', currentTarget = '';
+    let chatsData = {}, approvedChats = new Set(), blockedChats = new Set();
+    let pendingRequester = null, pendingIncomingMsg = null, audioCtx = null, replyingTo = null;
+    let mediaRecorder = null, audioChunks = [], isRecording = false;
+    let lastTypingSent = 0, typingTimeout = null, seenPackets = new Set(), rtcPeers = new Map(), senderRateMap = new Map();
+    let signKeyPair = null, ecdhKeyPair = null, mySignPubJwk = null, myEcdhPubJwk = null;
+    let peerPubRegistry = {}, peerFingerprints = {}, sessionAesKeys = new Map();
+    let draftMedia = { kind: null, rawDataUrl: null, rotation: 0 }, currentViewerZoom = 1;
 
     function openVaultDB() {
       return new Promise((resolve, reject) => {
-        if (!('indexedDB' in window)) {
-          reject(new Error('IndexedDB no disponible'));
-          return;
-        }
+        if (!('indexedDB' in window)) return reject(new Error('IndexedDB no disponible'));
         const req = indexedDB.open(DB_NAME, 1);
         req.onupgradeneeded = () => {
           const db = req.result;
-          if (!db.objectStoreNames.contains(DB_STORE)) {
-            db.createObjectStore(DB_STORE);
-          }
+          if (!db.objectStoreNames.contains(DB_STORE)) db.createObjectStore(DB_STORE);
         };
         req.onsuccess = () => resolve(req.result);
         req.onerror = () => reject(req.error);
@@ -935,120 +732,83 @@
     }
 
     function purgeAllChatState() {
-      chatsData = {};
-      approvedChats.clear();
-      blockedChats.clear();
-      peerPubRegistry = {};
-      sessionAesKeys.clear();
-      pendingRequester = null;
-      pendingIncomingMsg = null;
-      currentTarget = '';
+      chatsData = {}; approvedChats.clear(); blockedChats.clear();
+      peerPubRegistry = {}; peerFingerprints = {}; sessionAesKeys.clear();
+      pendingRequester = null; pendingIncomingMsg = null; currentTarget = '';
       cancelReply();
-      document.getElementById('chatMessages').innerHTML = '<div class="message system">Canal seguro cifrado (ECDH + AES-GCM + Firma ECDSA).</div>';
+      document.getElementById('chatMessages').innerHTML = '<div class="message system">Canal seguro cifrado (ECDH + AES-256-GCM + AAD + ECDSA).</div>';
       document.getElementById('chatList').innerHTML = '<div style="text-align:center; color:var(--text-muted); font-size:0.7rem; margin-top:20px;">No hay chats activos. Pulsa "+ Nuevo Chat".</div>';
     }
 
+    async function computeBundleFingerprint(pubBundle) {
+      const data = new TextEncoder().encode(JSON.stringify({ s: pubBundle.signPub, e: pubBundle.ecdhPub }));
+      const buf = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 16).toUpperCase();
+    }
+
     async function resetIdentityFromAuth() {
-      if (!confirm('¿Restablecer identidad y borrar todos los chats anteriores? Esta acción no se puede deshacer.')) return;
+      if (!confirm('¿Restablecer identidad y borrar todos los chats anteriores?')) return;
       const prevCode = localStorage.getItem('cipher_my_code') || myCode;
-      if (prevCode) {
-        try { await idbDelete('vault_' + prevCode); } catch (_) {}
-      }
-      localStorage.removeItem('cipher_auth_salt');
-      localStorage.removeItem('cipher_auth_verifier');
-      localStorage.removeItem('cipher_my_code');
-      masterKey = '';
-      myCode = '';
-      signKeyPair = null;
-      ecdhKeyPair = null;
-      mySignPubJwk = null;
-      myEcdhPubJwk = null;
+      if (prevCode) { try { await idbDelete('vault_' + prevCode); } catch (_) {} }
+      ['cipher_auth_salt', 'cipher_auth_verifier', 'cipher_my_code'].forEach(k => localStorage.removeItem(k));
+      masterKey = ''; myCode = ''; signKeyPair = null; ecdhKeyPair = null; mySignPubJwk = null; myEcdhPubJwk = null;
       purgeAllChatState();
       document.getElementById('masterKeyInput').value = '';
-      document.getElementById('masterKeyInput').focus();
       showToast('Chats previos borrados. Ingresa tu nueva Clave Maestra.');
     }
 
     async function regenerateUserCodeInSession() {
-      if (!masterKey) {
-        showToast('Desbloquea tu sesión primero');
-        return;
-      }
+      if (!masterKey) return showToast('Desbloquea tu sesión primero');
       if (!confirm('¿Generar un código CIPHER nuevo y eliminar todos tus chats actuales?')) return;
-
       const prevCode = myCode;
-      if (prevCode) {
-        try { await idbDelete('vault_' + prevCode); } catch (_) {}
-      }
-
+      if (prevCode) { try { await idbDelete('vault_' + prevCode); } catch (_) {} }
       purgeAllChatState();
       signKeyPair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
       ecdhKeyPair = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveKey', 'deriveBits']);
-
       const rawPub = await crypto.subtle.exportKey('raw', signKeyPair.publicKey);
-      const hashBuffer = await crypto.subtle.digest('SHA-256', rawPub);
-      const hex = Array.from(new Uint8Array(hashBuffer))
-        .map(b => b.toString(16).padStart(2, '0'))
-        .join('')
-        .toUpperCase();
-
+      const hex = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', rawPub))).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
       myCode = 'CIPHER-' + hex.substring(0, 6);
       localStorage.setItem('cipher_my_code', myCode);
       mySignPubJwk = await crypto.subtle.exportKey('jwk', signKeyPair.publicKey);
       myEcdhPubJwk = await crypto.subtle.exportKey('jwk', ecdhKeyPair.publicKey);
-
       document.getElementById('displayMyCode').textContent = myCode;
       await saveLocalChats();
-      if (socket && socket.readyState === WebSocket.OPEN) {
-        socket.send(JSON.stringify({ type: 'register', code: myCode }));
-      }
+      if (socket && socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify({ type: 'register', code: myCode }));
       closeSettingsModal();
       document.getElementById('chatView').classList.remove('active');
       document.getElementById('homeView').classList.add('active');
-      showToast(`Nuevo código creado y chats purgados: ${myCode}`);
+      showToast(`Nuevo código creado: ${myCode}`);
     }
 
     function applyLanguage(langCode) {
       const dict = I18N[langCode] || I18N.es;
       userSettings.lang = langCode;
       document.documentElement.lang = langCode;
-      document.getElementById('btnOpenSuggest').textContent = dict.suggest;
-      document.getElementById('btnOpenSettings').textContent = dict.settings;
-      document.getElementById('authTitle').textContent = dict.authTitle;
-      document.getElementById('authDesc').textContent = dict.authDesc;
+      Object.entries({
+        btnOpenSuggest: dict.suggest, btnOpenSettings: dict.settings, authTitle: dict.authTitle,
+        authDesc: dict.authDesc, btnAuthSubmit: dict.enter, btnNewChat: dict.newChat,
+        btnSendMsg: dict.send, btnKillSwitch: dict.killSwitch, settingsTitle: dict.settingsTitle,
+        lblLang: dict.lblLang, lblSuggestCode: dict.lblSuggestCode, lblSound: dict.lblSound,
+        lblPrivacyBlur: dict.lblPrivacyBlur, lblDefaultTimer: dict.lblDefaultTimer, btnSaveSettings: dict.saveSettings
+      }).forEach(([id, txt]) => { const el = document.getElementById(id); if (el) el.textContent = txt; });
       document.getElementById('masterKeyInput').placeholder = dict.keyPlaceholder;
-      document.getElementById('btnAuthSubmit').textContent = dict.enter;
-      document.getElementById('btnNewChat').textContent = dict.newChat;
       document.getElementById('chatSearchInput').placeholder = dict.searchPlaceholder;
       document.getElementById('messageInput').placeholder = dict.msgPlaceholder;
-      document.getElementById('btnSendMsg').textContent = dict.send;
-      document.getElementById('btnKillSwitch').textContent = dict.killSwitch;
-      document.getElementById('settingsTitle').textContent = dict.settingsTitle;
-      document.getElementById('lblLang').textContent = dict.lblLang;
-      document.getElementById('lblSuggestCode').textContent = dict.lblSuggestCode;
-      document.getElementById('lblSound').textContent = dict.lblSound;
-      document.getElementById('lblPrivacyBlur').textContent = dict.lblPrivacyBlur;
-      document.getElementById('lblDefaultTimer').textContent = dict.lblDefaultTimer;
-      document.getElementById('btnSaveSettings').textContent = dict.saveSettings;
     }
 
     function openSettingsModal() {
-      document.getElementById('cfgLang').value = userSettings.lang || 'es';
+      document.getElementById('cfgLang').value = I18N[userSettings.lang] ? userSettings.lang : 'es';
       document.getElementById('cfgSuggestCode').value = userSettings.suggestionsCode || CREATOR_SUPPORT_CODE;
       document.getElementById('cfgSound').checked = userSettings.sound !== false;
       document.getElementById('cfgPrivacyBlur').checked = userSettings.privacyBlur !== false;
       document.getElementById('cfgDefaultTimer').value = String(userSettings.defaultTimer || 0);
       document.getElementById('settingsModal').classList.add('active');
     }
-
-    function closeSettingsModal() {
-      document.getElementById('settingsModal').classList.remove('active');
-    }
+    function closeSettingsModal() { document.getElementById('settingsModal').classList.remove('active'); }
 
     async function saveSettings() {
       userSettings.lang = document.getElementById('cfgLang').value;
-      const codeInput = document.getElementById('cfgSuggestCode').value.trim().toUpperCase();
-      userSettings.suggestionsCode = codeInput || CREATOR_SUPPORT_CODE;
+      userSettings.suggestionsCode = (document.getElementById('cfgSuggestCode').value.trim().toUpperCase()) || CREATOR_SUPPORT_CODE;
       userSettings.sound = document.getElementById('cfgSound').checked;
       userSettings.privacyBlur = document.getElementById('cfgPrivacyBlur').checked;
       userSettings.defaultTimer = parseInt(document.getElementById('cfgDefaultTimer').value, 10) || 0;
@@ -1056,40 +816,27 @@
       applyLanguage(userSettings.lang);
       await saveLocalChats();
       closeSettingsModal();
-      const dict = I18N[userSettings.lang] || I18N.es;
-      showToast(dict.savedToast);
+      showToast((I18N[userSettings.lang] || I18N.es).savedToast);
     }
 
     function unlockAudioOnGesture() {
       try {
-        if (!audioCtx) {
-          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        }
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume().catch(() => {});
-        }
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
       } catch (_) {}
     }
 
     window.addEventListener('DOMContentLoaded', () => {
       applyLanguage('es');
       myCode = localStorage.getItem('cipher_my_code') || '';
-      initLocalMeshChannel();
-      document.addEventListener('pointerdown', unlockAudioOnGesture, { once: false });
-      document.addEventListener('keydown', unlockAudioOnGesture, { once: false });
-      if ('Notification' in window && Notification.permission === 'default') {
-        Notification.requestPermission().catch(() => {});
-      }
-    });
-
-    function initLocalMeshChannel() {
       if ('BroadcastChannel' in window) {
         meshChannel = new BroadcastChannel(MESH_CHANNEL_NAME);
-        meshChannel.onmessage = (ev) => {
-          if (ev.data) handleIncomingPacket(ev.data, 'MESH');
-        };
+        meshChannel.onmessage = (ev) => { if (ev.data) handleIncomingPacket(ev.data, 'MESH'); };
       }
-    }
+      document.addEventListener('pointerdown', unlockAudioOnGesture);
+      document.addEventListener('keydown', unlockAudioOnGesture);
+      if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission().catch(() => {});
+    });
 
     async function initIdentityCrypto(existingVault) {
       if (existingVault && existingVault.signKeys && existingVault.ecdhKeys) {
@@ -1104,37 +851,25 @@
         mySignPubJwk = existingVault.signKeys.pub;
         myEcdhPubJwk = existingVault.ecdhKeys.pub;
         peerPubRegistry = existingVault.peerPubs || {};
+        peerFingerprints = existingVault.peerFingerprints || {};
         return;
       }
-
       signKeyPair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
       ecdhKeyPair = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveKey', 'deriveBits']);
-
       const rawPub = await crypto.subtle.exportKey('raw', signKeyPair.publicKey);
-      const hashBuffer = await crypto.subtle.digest('SHA-256', rawPub);
-      const hex = Array.from(new Uint8Array(hashBuffer))
-        .map(b => b.toString(16).padStart(2, '0'))
-        .join('')
-        .toUpperCase();
+      const hex = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', rawPub))).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
       myCode = 'CIPHER-' + hex.substring(0, 6);
       localStorage.setItem('cipher_my_code', myCode);
-
       mySignPubJwk = await crypto.subtle.exportKey('jwk', signKeyPair.publicKey);
       myEcdhPubJwk = await crypto.subtle.exportKey('jwk', ecdhKeyPair.publicKey);
-      peerPubRegistry = {};
+      peerPubRegistry = {}; peerFingerprints = {};
     }
 
     function canonicalPacketString(pkt) {
       return JSON.stringify({
-        type: pkt.type || '',
-        from: pkt.from || '',
-        to: pkt.to || '',
-        pktId: pkt.pktId || '',
-        payload: pkt.payload || '',
-        pubBundle: pkt.pubBundle || null,
-        msgId: pkt.msgId || '',
-        status: pkt.status || '',
-        target: pkt.target || '',
+        type: pkt.type || '', from: pkt.from || '', to: pkt.to || '', pktId: pkt.pktId || '',
+        payload: pkt.payload || '', pubBundle: pkt.pubBundle || null, msgId: pkt.msgId || '',
+        status: pkt.status || '', target: pkt.target || '',
         accepted: typeof pkt.accepted === 'boolean' ? pkt.accepted : null
       });
     }
@@ -1143,8 +878,7 @@
       if (!signKeyPair || !signKeyPair.privateKey) return pkt;
       const enc = new TextEncoder().encode(canonicalPacketString(pkt));
       const sigBuf = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, signKeyPair.privateKey, enc);
-      const sigB64 = btoa(String.fromCharCode(...new Uint8Array(sigBuf)));
-      return { ...pkt, sig: sigB64 };
+      return { ...pkt, sig: btoa(String.fromCharCode(...new Uint8Array(sigBuf))) };
     }
 
     async function verifyPacketSig(pkt, senderSignJwk) {
@@ -1152,109 +886,91 @@
       try {
         const pubKey = await crypto.subtle.importKey('jwk', senderSignJwk, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
         const sigBytes = Uint8Array.from(atob(pkt.sig), c => c.charCodeAt(0));
-        const enc = new TextEncoder().encode(canonicalPacketString(pkt));
-        return await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, pubKey, sigBytes, enc);
-      } catch (_) {
-        return false;
-      }
+        return await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, pubKey, sigBytes, new TextEncoder().encode(canonicalPacketString(pkt)));
+      } catch (_) { return false; }
     }
 
     async function registerPeerBundle(peerCode, pubBundle) {
       if (!peerCode || !pubBundle || !pubBundle.signPub || !pubBundle.ecdhPub) return false;
+      const fp = await computeBundleFingerprint(pubBundle);
+      if (peerFingerprints[peerCode] && peerFingerprints[peerCode] !== fp) {
+        showToast(`⚠️ Cambio de clave detectado en [${peerCode}] (FP: ${fp})`);
+        return false;
+      }
+      peerFingerprints[peerCode] = fp;
       peerPubRegistry[peerCode] = { signPub: pubBundle.signPub, ecdhPub: pubBundle.ecdhPub };
       sessionAesKeys.delete(peerCode);
-      await getSessionAesKey(peerCode);
       return true;
     }
 
-    async function getSessionAesKey(partnerCode) {
-      if (sessionAesKeys.has(partnerCode)) {
-        return sessionAesKeys.get(partnerCode);
-      }
+    async function deriveMessageAesKey(partnerCode, saltBytes) {
       const peerInfo = peerPubRegistry[partnerCode];
       if (!peerInfo || !peerInfo.ecdhPub || !ecdhKeyPair) return null;
-
       const peerEcdhKey = await crypto.subtle.importKey('jwk', peerInfo.ecdhPub, { name: 'ECDH', namedCurve: 'P-256' }, false, []);
       const sharedBits = await crypto.subtle.deriveBits({ name: 'ECDH', public: peerEcdhKey }, ecdhKeyPair.privateKey, 256);
-
       const hkdfBase = await crypto.subtle.importKey('raw', sharedBits, { name: 'HKDF' }, false, ['deriveKey']);
       const sortedPair = [myCode, partnerCode].sort().join(':');
-      const salt = new TextEncoder().encode('CIPHER_HKDF_SALT_V2');
-      const info = new TextEncoder().encode('CIPHER_SESSION_' + sortedPair);
-
-      const aesKey = await crypto.subtle.deriveKey(
-        { name: 'HKDF', hash: 'SHA-256', salt, info },
-        hkdfBase,
-        { name: 'AES-GCM', length: 256 },
-        false,
-        ['encrypt', 'decrypt']
+      return crypto.subtle.deriveKey(
+        { name: 'HKDF', hash: 'SHA-256', salt: saltBytes, info: new TextEncoder().encode('CIPHER_MSG_V3_' + sortedPair) },
+        hkdfBase, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']
       );
-      sessionAesKeys.set(partnerCode, aesKey);
-      return aesKey;
     }
 
-    async function encryptWithSessionKey(dataObj, partnerCode) {
-      const aesKey = await getSessionAesKey(partnerCode);
-      if (!aesKey) throw new Error('Sin clave de sesión ECDH con ' + partnerCode);
+    async function encryptWithSessionKey(dataObj, partnerCode, aadStr = '') {
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const aesKey = await deriveMessageAesKey(partnerCode, salt);
+      if (!aesKey) throw new Error('Sin clave ECDH con ' + partnerCode);
       const iv = crypto.getRandomValues(new Uint8Array(12));
-      const encoded = new TextEncoder().encode(JSON.stringify(dataObj));
-      const cipherBuf = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aesKey, encoded);
-      const combined = new Uint8Array(iv.length + cipherBuf.byteLength);
-      combined.set(iv, 0);
-      combined.set(new Uint8Array(cipherBuf), iv.length);
+      const cipherBuf = await crypto.subtle.encrypt(
+        { name: 'AES-GCM', iv, additionalData: new TextEncoder().encode(aadStr) },
+        aesKey, new TextEncoder().encode(JSON.stringify(dataObj))
+      );
+      const combined = new Uint8Array(salt.length + iv.length + cipherBuf.byteLength);
+      combined.set(salt, 0);
+      combined.set(iv, salt.length);
+      combined.set(new Uint8Array(cipherBuf), salt.length + iv.length);
       return btoa(String.fromCharCode(...combined));
     }
 
-    async function decryptWithSessionKey(base64Payload, partnerCode) {
-      const aesKey = await getSessionAesKey(partnerCode);
-      if (!aesKey) throw new Error('Sin clave de sesión ECDH para descifrar de ' + partnerCode);
+    async function decryptWithSessionKey(base64Payload, partnerCode, aadStr = '') {
       const combined = Uint8Array.from(atob(base64Payload), c => c.charCodeAt(0));
-      const iv = combined.slice(0, 12);
-      const data = combined.slice(12);
-      const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, aesKey, data);
+      const salt = combined.slice(0, 16);
+      const iv = combined.slice(16, 28);
+      const data = combined.slice(28);
+      const aesKey = await deriveMessageAesKey(partnerCode, salt);
+      if (!aesKey) throw new Error('Sin clave ECDH para ' + partnerCode);
+      const plainBuf = await crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv, additionalData: new TextEncoder().encode(aadStr) },
+        aesKey, data
+      );
       return JSON.parse(new TextDecoder().decode(plainBuf));
     }
 
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
-        document.body.style.filter = 'none';
-        document.body.style.opacity = '1';
-        if (myCode && (!socket || socket.readyState !== WebSocket.OPEN)) {
-          initWebSocket();
-        } else if (socket && socket.readyState === WebSocket.OPEN && myCode) {
-          socket.send(JSON.stringify({ type: 'register', code: myCode }));
-        }
+        document.body.style.filter = 'none'; document.body.style.opacity = '1';
+        if (myCode && (!socket || socket.readyState !== WebSocket.OPEN)) initWebSocket();
+        else if (socket && socket.readyState === WebSocket.OPEN && myCode) socket.send(JSON.stringify({ type: 'register', code: myCode }));
       } else if (userSettings.privacyBlur) {
-        document.body.style.filter = 'blur(15px)';
-        document.body.style.opacity = '0.1';
+        document.body.style.filter = 'blur(15px)'; document.body.style.opacity = '0.1';
       }
     });
 
-    function triggerAuth() {
-      unlockAudioOnGesture();
-      setTimeout(handleMasterKey, 10);
-    }
+    function triggerAuth() { unlockAudioOnGesture(); setTimeout(handleMasterKey, 10); }
 
     async function handleMasterKey() {
       const keyVal = document.getElementById('masterKeyInput').value.trim();
-      if (!keyVal) {
-        showToast('Introduce tu Clave Maestra');
-        return;
-      }
-
+      if (!keyVal) return showToast('Introduce tu Clave Maestra');
       const saltStored = localStorage.getItem('cipher_auth_salt');
       const verifStored = localStorage.getItem('cipher_auth_verifier');
-
       try {
         if (!saltStored || !verifStored) {
           const salt = crypto.getRandomValues(new Uint8Array(16));
           const verifIv = crypto.getRandomValues(new Uint8Array(12));
           const key = await deriveKey(keyVal, salt);
           const encryptedVerif = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: verifIv }, key, new TextEncoder().encode('CIPHER_VALID'));
-
           localStorage.setItem('cipher_auth_salt', btoa(String.fromCharCode(...salt)));
           localStorage.setItem('cipher_auth_verifier', btoa(String.fromCharCode(...verifIv)) + ':' + btoa(String.fromCharCode(...new Uint8Array(encryptedVerif))));
-
           masterKey = keyVal;
           document.getElementById('masterKeyInput').value = '';
           await initIdentityCrypto(null);
@@ -1264,15 +980,12 @@
         } else {
           const salt = Uint8Array.from(atob(saltStored), c => c.charCodeAt(0));
           const [ivB64, dataB64] = verifStored.split(':');
-          const iv = Uint8Array.from(atob(ivB64), c => c.charCodeAt(0));
-          const data = Uint8Array.from(atob(dataB64), c => c.charCodeAt(0));
-
           const key = await deriveKey(keyVal, salt);
-          const decrypted = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, data);
-          if (new TextDecoder().decode(decrypted) !== 'CIPHER_VALID') {
-            throw new Error('Clave incorrecta');
-          }
-
+          const decrypted = await crypto.subtle.decrypt(
+            { name: 'AES-GCM', iv: Uint8Array.from(atob(ivB64), c => c.charCodeAt(0)) },
+            key, Uint8Array.from(atob(dataB64), c => c.charCodeAt(0))
+          );
+          if (new TextDecoder().decode(decrypted) !== 'CIPHER_VALID') throw new Error('Clave incorrecta');
           masterKey = keyVal;
           document.getElementById('masterKeyInput').value = '';
           myCode = localStorage.getItem('cipher_my_code') || '';
@@ -1282,7 +995,7 @@
           showToast('Sesión desbloqueada');
         }
       } catch (_) {
-        showToast('❌ Clave Maestra Incorrecta. Usa "Restablecer y Borrar Chats Previos" si deseas reiniciar.');
+        showToast('❌ Clave Maestra Incorrecta.');
         document.getElementById('masterKeyInput').value = '';
       }
     }
@@ -1300,258 +1013,144 @@
     async function loadLocalChats(password) {
       try {
         const encryptedBlob = await idbGet('vault_' + myCode);
-        if (!encryptedBlob) {
-          chatsData = {};
-          approvedChats = new Set();
-          blockedChats = new Set();
-          return null;
-        }
-
+        if (!encryptedBlob) { chatsData = {}; approvedChats = new Set(); blockedChats = new Set(); return null; }
         const combined = Uint8Array.from(atob(encryptedBlob), c => c.charCodeAt(0));
-        const salt = combined.slice(0, 16);
-        const iv = combined.slice(16, 28);
-        const data = combined.slice(28);
-
-        const key = await deriveKey(password, salt);
-        const decrypted = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, data);
+        const key = await deriveKey(password, combined.slice(0, 16));
+        const decrypted = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: combined.slice(16, 28) }, key, combined.slice(28));
         const parsed = JSON.parse(new TextDecoder().decode(decrypted));
-
         chatsData = parsed.chats || {};
         approvedChats = new Set(parsed.approved || []);
         blockedChats = new Set(parsed.blocked || []);
-        if (parsed.settings) {
-          userSettings = { ...userSettings, ...parsed.settings };
-        }
+        if (parsed.settings) userSettings = { ...userSettings, ...parsed.settings };
         renderChatList();
         return parsed;
-      } catch (_) {
-        chatsData = {};
-        approvedChats = new Set();
-        blockedChats = new Set();
-        return null;
-      }
+      } catch (_) { chatsData = {}; approvedChats = new Set(); blockedChats = new Set(); return null; }
     }
 
     async function saveLocalChats() {
       if (!masterKey || !myCode) return;
       try {
-        const signPrivJwk = signKeyPair && signKeyPair.privateKey ? await crypto.subtle.exportKey('jwk', signKeyPair.privateKey) : null;
-        const ecdhPrivJwk = ecdhKeyPair && ecdhKeyPair.privateKey ? await crypto.subtle.exportKey('jwk', ecdhKeyPair.privateKey) : null;
-
+        const signPrivJwk = signKeyPair?.privateKey ? await crypto.subtle.exportKey('jwk', signKeyPair.privateKey) : null;
+        const ecdhPrivJwk = ecdhKeyPair?.privateKey ? await crypto.subtle.exportKey('jwk', ecdhKeyPair.privateKey) : null;
         const payload = JSON.stringify({
-          chats: chatsData,
-          approved: [...approvedChats],
-          blocked: [...blockedChats],
-          settings: userSettings,
-          peerPubs: peerPubRegistry,
+          chats: chatsData, approved: [...approvedChats], blocked: [...blockedChats],
+          settings: userSettings, peerPubs: peerPubRegistry, peerFingerprints,
           signKeys: (mySignPubJwk && signPrivJwk) ? { pub: mySignPubJwk, priv: signPrivJwk } : null,
           ecdhKeys: (myEcdhPubJwk && ecdhPrivJwk) ? { pub: myEcdhPubJwk, priv: ecdhPrivJwk } : null
         });
-
-        const enc = new TextEncoder();
         const salt = crypto.getRandomValues(new Uint8Array(16));
         const iv = crypto.getRandomValues(new Uint8Array(12));
         const key = await deriveKey(masterKey, salt);
-        const encrypted = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(payload));
-
+        const encrypted = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(payload));
         const combined = new Uint8Array(salt.length + iv.length + encrypted.byteLength);
-        combined.set(salt, 0);
-        combined.set(iv, salt.length);
-        combined.set(new Uint8Array(encrypted), salt.length + iv.length);
-
+        combined.set(salt, 0); combined.set(iv, salt.length); combined.set(new Uint8Array(encrypted), salt.length + iv.length);
         await idbSet('vault_' + myCode, btoa(String.fromCharCode(...combined)));
-      } catch (e) {
-        console.error('Error guardando bóveda:', e);
-      }
+      } catch (e) { console.error('Error guardando bóveda:', e); }
     }
 
     async function sendKeyExchange(targetCode) {
       if (!mySignPubJwk || !myEcdhPubJwk || !targetCode || targetCode === myCode) return;
-      const pkt = await signPacketObj({
-        type: 'key_exchange',
-        from: myCode,
-        to: targetCode,
-        pubBundle: { signPub: mySignPubJwk, ecdhPub: myEcdhPubJwk },
-        ttl: 3
-      });
-      await dispatchPacket(pkt);
+      await dispatchPacket(await signPacketObj({
+        type: 'key_exchange', from: myCode, to: targetCode,
+        pubBundle: { signPub: mySignPubJwk, ecdhPub: myEcdhPubJwk }, ttl: 3
+      }));
     }
 
     async function dispatchPacket(packet) {
-      const clampedTtl = Math.min(Math.max(typeof packet.ttl === 'number' ? packet.ttl : 3, 1), 3);
       const base = {
         ...packet,
         pktId: packet.pktId || ('pkt_' + Math.random().toString(36).substring(2, 11)),
-        ttl: clampedTtl
+        ttl: Math.min(Math.max(typeof packet.ttl === 'number' ? packet.ttl : 3, 1), 3)
       };
       const signed = base.sig ? base : await signPacketObj(base);
       const serialized = JSON.stringify(signed);
-      if (serialized.length > MAX_PACKET_BYTES) {
-        showToast('Paquete excede tamaño máximo permitido');
-        return;
-      }
-
+      if (serialized.length > MAX_PACKET_BYTES) return showToast('Paquete excede tamaño máximo permitido');
       seenPackets.add(signed.pktId);
-
-      if (meshChannel) {
-        try { meshChannel.postMessage(signed); } catch (_) {}
-      }
-
+      if (meshChannel) { try { meshChannel.postMessage(signed); } catch (_) {} }
       const peer = rtcPeers.get(signed.to);
-      if (peer && peer.dc && peer.dc.readyState === 'open') {
-        try { peer.dc.send(serialized); } catch (_) {}
-      }
-
-      if (socket && socket.readyState === WebSocket.OPEN) {
-        socket.send(serialized);
-      }
+      if (peer?.dc?.readyState === 'open') { try { peer.dc.send(serialized); } catch (_) {} }
+      if (socket && socket.readyState === WebSocket.OPEN) socket.send(serialized);
     }
 
     async function ensurePeerConnection(targetCode, initiator) {
       if (!targetCode || targetCode === myCode) return null;
       let entry = rtcPeers.get(targetCode);
-      if (entry && entry.pc && entry.pc.connectionState !== 'closed') {
-        return entry;
-      }
-
+      if (entry?.pc && entry.pc.connectionState !== 'closed') return entry;
       const pc = new RTCPeerConnection(RTC_CONFIG);
       entry = { pc, dc: null };
       rtcPeers.set(targetCode, entry);
-
       pc.onicecandidate = async (ev) => {
         if (ev.candidate) {
-          const pkt = await signPacketObj({
-            type: 'rtc_ice',
-            from: myCode,
-            to: targetCode,
-            payload: JSON.stringify(ev.candidate),
-            ttl: 2
-          });
-          dispatchPacket(pkt);
+          dispatchPacket(await signPacketObj({ type: 'rtc_ice', from: myCode, to: targetCode, payload: JSON.stringify(ev.candidate), ttl: 2 }));
         }
       };
-
-      pc.ondatachannel = (ev) => {
-        entry.dc = ev.channel;
-        bindDataChannel(ev.channel);
-      };
-
+      pc.ondatachannel = (ev) => { entry.dc = ev.channel; bindDataChannel(ev.channel); };
       if (initiator) {
         const dc = pc.createDataChannel('cipher_mesh_dc');
-        entry.dc = dc;
-        bindDataChannel(dc);
+        entry.dc = dc; bindDataChannel(dc);
         const offer = await pc.createOffer();
         await pc.setLocalDescription(offer);
-        const pkt = await signPacketObj({
-          type: 'rtc_offer',
-          from: myCode,
-          to: targetCode,
-          payload: JSON.stringify(offer),
-          ttl: 2
-        });
-        dispatchPacket(pkt);
+        dispatchPacket(await signPacketObj({ type: 'rtc_offer', from: myCode, to: targetCode, payload: JSON.stringify(offer), ttl: 2 }));
       }
       return entry;
     }
 
     function bindDataChannel(dc) {
       dc.onmessage = (ev) => {
-        try {
-          if (typeof ev.data === 'string' && ev.data.length <= MAX_PACKET_BYTES) {
-            handleIncomingPacket(JSON.parse(ev.data), 'P2P');
-          }
-        } catch (_) {}
+        try { if (typeof ev.data === 'string' && ev.data.length <= MAX_PACKET_BYTES) handleIncomingPacket(JSON.parse(ev.data), 'P2P'); } catch (_) {}
       };
     }
 
     function initWebSocket() {
       const badge = document.getElementById('netStatus');
-      badge.textContent = 'CONECTANDO...';
-      badge.className = 'status-badge connecting';
-
+      badge.textContent = 'CONECTANDO...'; badge.className = 'status-badge connecting';
       try {
-        if (socket) {
-          socket.onclose = null;
-          socket.close();
-        }
-
+        if (socket) { socket.onclose = null; socket.close(); }
         socket = new WebSocket(WS_URL);
-
         socket.onopen = () => {
-          badge.textContent = 'ECDH + AES';
-          badge.className = 'status-badge connected';
-          if (myCode) {
-            socket.send(JSON.stringify({ type: 'register', code: myCode }));
-          }
+          badge.textContent = 'ECDH + AES'; badge.className = 'status-badge connected';
+          if (myCode) socket.send(JSON.stringify({ type: 'register', code: myCode }));
         };
-
         socket.onclose = () => {
-          badge.textContent = 'MALLA LOCAL...';
-          badge.className = 'status-badge connecting';
+          badge.textContent = 'MALLA LOCAL...'; badge.className = 'status-badge connecting';
           setTimeout(initWebSocket, 2500);
         };
-
         socket.onmessage = (event) => {
           try {
-            if (typeof event.data === 'string' && event.data.length > MAX_PACKET_BYTES) return;
-            handleIncomingPacket(JSON.parse(event.data), 'WS');
-          } catch (e) {
-            console.error('Error procesando paquete entrante:', e);
-          }
+            if (typeof event.data === 'string' && event.data.length <= MAX_PACKET_BYTES) handleIncomingPacket(JSON.parse(event.data), 'WS');
+          } catch (e) { console.error('Error paquete:', e); }
         };
-      } catch (e) {
-        console.error('Excepción socket:', e);
-      }
+      } catch (e) { console.error('Excepción socket:', e); }
     }
 
     function isRateLimited(senderId) {
-      const now = Date.now();
-      const key = senderId || 'UNKNOWN';
+      const now = Date.now(), key = senderId || 'UNKNOWN';
       const arr = (senderRateMap.get(key) || []).filter(ts => now - ts < RATE_WINDOW_MS);
-      arr.push(now);
-      senderRateMap.set(key, arr);
+      arr.push(now); senderRateMap.set(key, arr);
       return arr.length > MAX_MSGS_PER_WINDOW;
     }
 
     async function deliverDecryptedMessage(senderCode, decrypted) {
       ensureChatExists(senderCode);
-      chatsData[senderCode].approved = true;
-      approvedChats.add(senderCode);
-
+      chatsData[senderCode].approved = true; approvedChats.add(senderCode);
       const isInActiveChat = document.getElementById('chatView').classList.contains('active') && currentTarget === senderCode;
       const alreadyExists = chatsData[senderCode].messages.some(m => m.msgId === decrypted.id);
-
       if (!alreadyExists) {
         chatsData[senderCode].messages.push({
-          data: decrypted,
-          type: 'received',
-          timer: decrypted.timer || 0,
-          msgId: decrypted.id,
-          sender: senderCode,
-          status: isInActiveChat ? '●● LEÍDO' : '✓✓ ENTREGADO',
-          time: decrypted.time,
-          reactions: []
+          data: decrypted, type: 'received', timer: decrypted.timer || 0, msgId: decrypted.id,
+          sender: senderCode, status: isInActiveChat ? '●● LEÍDO' : '✓✓ ENTREGADO', time: decrypted.time, reactions: []
         });
       }
-
-      await playNotificationSound();
-      triggerNotification(senderCode);
-
+      await playNotificationSound(); triggerNotification(senderCode);
       if (!isInActiveChat) {
-        if (!alreadyExists) {
-          chatsData[senderCode].unread = (chatsData[senderCode].unread || 0) + 1;
-        }
+        if (!alreadyExists) chatsData[senderCode].unread = (chatsData[senderCode].unread || 0) + 1;
         sendAck(decrypted.id, '✓✓ ENTREGADO', senderCode);
       } else {
         chatsData[senderCode].unread = 0;
-        if (!alreadyExists) {
-          appendMessageToDOM(decrypted, 'received', decrypted.timer || 0, decrypted.id, senderCode, '●● LEÍDO', decrypted.time, []);
-        }
+        if (!alreadyExists) appendMessageToDOM(decrypted, 'received', decrypted.timer || 0, decrypted.id, senderCode, '●● LEÍDO', decrypted.time, []);
         sendAck(decrypted.id, '●● LEÍDO', senderCode);
       }
-
-      await saveLocalChats();
-      renderChatList();
+      await saveLocalChats(); renderChatList();
     }
 
     async function handleIncomingPacket(rawPacket, sourceVia) {
@@ -1559,82 +1158,51 @@
         if (!rawPacket || typeof rawPacket !== 'object') return;
         const serialized = JSON.stringify(rawPacket);
         if (serialized.length > MAX_PACKET_BYTES) return;
-
         if (rawPacket.pktId) {
           if (seenPackets.has(rawPacket.pktId)) return;
           seenPackets.add(rawPacket.pktId);
-          if (seenPackets.size > 2000) {
-            seenPackets = new Set([...seenPackets].slice(-1000));
-          }
+          if (seenPackets.size > 2000) seenPackets = new Set([...seenPackets].slice(-1000));
         }
-
         const senderUpper = String(rawPacket.from || '').toUpperCase();
         const targetUpper = String(rawPacket.to || '').toUpperCase();
         if (senderUpper && blockedChats.has(senderUpper)) return;
-
         if (isRateLimited(senderUpper || sourceVia)) return;
-
         if (targetUpper && myCode && targetUpper !== myCode && typeof rawPacket.ttl === 'number' && rawPacket.ttl > 0 && sourceVia !== 'WS') {
           const relayPkt = { ...rawPacket, ttl: Math.min(rawPacket.ttl - 1, 2) };
           if (meshChannel) meshChannel.postMessage(relayPkt);
-          if (socket && socket.readyState === WebSocket.OPEN) {
-            socket.send(JSON.stringify(relayPkt));
-          }
+          if (socket && socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify(relayPkt));
           return;
         }
-
         if (!myCode || !masterKey || targetUpper !== myCode) return;
 
-        if (rawPacket.pubBundle && rawPacket.pubBundle.signPub && rawPacket.pubBundle.ecdhPub) {
-          const validBundleSig = await verifyPacketSig(rawPacket, rawPacket.pubBundle.signPub);
-          if (validBundleSig) {
-            await registerPeerBundle(senderUpper, rawPacket.pubBundle);
-            await saveLocalChats();
+        if (rawPacket.pubBundle?.signPub && rawPacket.pubBundle?.ecdhPub) {
+          if (await verifyPacketSig(rawPacket, rawPacket.pubBundle.signPub)) {
+            if (await registerPeerBundle(senderUpper, rawPacket.pubBundle)) await saveLocalChats();
           }
         }
-
-        if (rawPacket.type === 'key_exchange') {
-          return;
-        }
+        if (rawPacket.type === 'key_exchange') return;
 
         const knownPeer = peerPubRegistry[senderUpper];
-        if (knownPeer && knownPeer.signPub && rawPacket.sig) {
-          const okSig = await verifyPacketSig(rawPacket, knownPeer.signPub);
-          if (!okSig) {
-            console.warn('Firma inválida descartada de', senderUpper);
-            return;
-          }
-        }
+        if (knownPeer?.signPub && rawPacket.sig && !(await verifyPacketSig(rawPacket, knownPeer.signPub))) return;
 
         if (rawPacket.type === 'rtc_offer' && rawPacket.payload) {
           const entry = await ensurePeerConnection(senderUpper, false);
           if (entry) {
-            const sdp = JSON.parse(rawPacket.payload);
-            await entry.pc.setRemoteDescription(new RTCSessionDescription(sdp));
+            await entry.pc.setRemoteDescription(new RTCSessionDescription(JSON.parse(rawPacket.payload)));
             const answer = await entry.pc.createAnswer();
             await entry.pc.setLocalDescription(answer);
-            const pkt = await signPacketObj({ type: 'rtc_answer', from: myCode, to: senderUpper, payload: JSON.stringify(answer), ttl: 2 });
-            dispatchPacket(pkt);
+            dispatchPacket(await signPacketObj({ type: 'rtc_answer', from: myCode, to: senderUpper, payload: JSON.stringify(answer), ttl: 2 }));
           }
           return;
         }
-
         if (rawPacket.type === 'rtc_answer' && rawPacket.payload) {
-          const entry = rtcPeers.get(senderUpper);
-          if (entry && entry.pc) {
-            await entry.pc.setRemoteDescription(new RTCSessionDescription(JSON.parse(rawPacket.payload)));
-          }
+          await rtcPeers.get(senderUpper)?.pc?.setRemoteDescription(new RTCSessionDescription(JSON.parse(rawPacket.payload)));
           return;
         }
-
         if (rawPacket.type === 'rtc_ice' && rawPacket.payload) {
-          const entry = rtcPeers.get(senderUpper);
-          if (entry && entry.pc) {
-            await entry.pc.addIceCandidate(new RTCIceCandidate(JSON.parse(rawPacket.payload))).catch(() => {});
-          }
+          await rtcPeers.get(senderUpper)?.pc?.addIceCandidate(new RTCIceCandidate(JSON.parse(rawPacket.payload))).catch(() => {});
           return;
         }
-
         if (rawPacket.type === 'typing') {
           if (currentTarget === senderUpper) {
             const ind = document.getElementById('typingIndicator');
@@ -1644,70 +1212,47 @@
           }
           return;
         }
-
         if (rawPacket.type === 'reaction') {
-          const rData = await decryptWithSessionKey(rawPacket.payload, senderUpper);
+          const rData = await decryptWithSessionKey(rawPacket.payload, senderUpper, `${senderUpper}|${targetUpper}|reaction|${rawPacket.pktId}`);
           applyReactionToMessage(senderUpper, rData.msgId, rData.emoji, senderUpper);
           await saveLocalChats();
           return;
         }
-
         if (rawPacket.type === 'chat_request') {
-          pendingRequester = senderUpper;
-          pendingIncomingMsg = null;
-          ensureChatExists(pendingRequester);
-          await saveLocalChats();
-          renderChatList();
+          pendingRequester = senderUpper; pendingIncomingMsg = null;
+          ensureChatExists(pendingRequester); await saveLocalChats(); renderChatList();
           await playNotificationSound();
           document.getElementById('requestText').textContent = `El nodo [${pendingRequester}] quiere enviarte mensajes. ¿Aceptar canal?`;
           document.getElementById('requestModal').style.display = 'flex';
           return;
         }
-
         if (rawPacket.type === 'chat_response') {
           if (rawPacket.accepted) {
-            approvedChats.add(senderUpper);
-            ensureChatExists(senderUpper);
-            chatsData[senderUpper].approved = true;
-            await sendKeyExchange(senderUpper);
-            await saveLocalChats();
-            renderChatList();
+            approvedChats.add(senderUpper); ensureChatExists(senderUpper); chatsData[senderUpper].approved = true;
+            await sendKeyExchange(senderUpper); await saveLocalChats(); renderChatList();
             showToast(`¡Solicitud aceptada por [${senderUpper}]!`);
-            if (currentTarget === senderUpper) {
-              updateMessageStatus('pending_req_' + senderUpper, '✓ CANAL ABIERTO');
-            }
-          } else {
-            showToast(`[${senderUpper}] rechazó la solicitud`);
-          }
+            if (currentTarget === senderUpper) updateMessageStatus('pending_req_' + senderUpper, '✓ CANAL ABIERTO');
+          } else showToast(`[${senderUpper}] rechazó la solicitud`);
           return;
         }
-
         if (rawPacket.type === 'ack' && rawPacket.target === myCode) {
           updateMessageStatus(rawPacket.msgId, rawPacket.status);
           return;
         }
-
         if (rawPacket.type === 'msg') {
-          const decrypted = await decryptWithSessionKey(rawPacket.payload, senderUpper);
+          const decrypted = await decryptWithSessionKey(rawPacket.payload, senderUpper, `${senderUpper}|${targetUpper}|msg|${rawPacket.pktId}`);
           ensureChatExists(senderUpper);
-
           if (!approvedChats.has(senderUpper)) {
-            pendingRequester = senderUpper;
-            pendingIncomingMsg = decrypted;
+            pendingRequester = senderUpper; pendingIncomingMsg = decrypted;
             chatsData[senderUpper].unread = (chatsData[senderUpper].unread || 0) + 1;
-            await saveLocalChats();
-            renderChatList();
-            await playNotificationSound();
+            await saveLocalChats(); renderChatList(); await playNotificationSound();
             document.getElementById('requestText').textContent = `Nuevo mensaje de [${senderUpper}]: "${typeof decrypted.content === 'string' ? decrypted.content.substring(0, 60) : '[Archivo]'}"`;
             document.getElementById('requestModal').style.display = 'flex';
             return;
           }
-
           await deliverDecryptedMessage(senderUpper, decrypted);
         }
-      } catch (e) {
-        console.error('Error procesando paquete entrante:', e);
-      }
+      } catch (e) { console.error('Error procesando paquete entrante:', e); }
     }
 
     async function notifyTyping() {
@@ -1715,98 +1260,64 @@
       const now = Date.now();
       if (now - lastTypingSent > 1200) {
         lastTypingSent = now;
-        const pkt = await signPacketObj({ type: 'typing', from: myCode, to: currentTarget, ttl: 2 });
-        dispatchPacket(pkt);
+        dispatchPacket(await signPacketObj({ type: 'typing', from: myCode, to: currentTarget, ttl: 2 }));
       }
     }
 
     async function playNotificationSound() {
       if (!userSettings.sound) return;
       try {
-        if (!audioCtx) {
-          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        }
-        if (audioCtx.state === 'suspended') {
-          await audioCtx.resume();
-        }
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') await audioCtx.resume();
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(880, audioCtx.currentTime);
         osc.frequency.exponentialRampToValueAtTime(440, audioCtx.currentTime + 0.16);
         gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.16);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.16);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + 0.16);
       } catch (_) {}
     }
 
     function triggerNotification(senderCode) {
       if ('Notification' in window && Notification.permission === 'granted') {
-        try {
-          new Notification('CIPHER // Nuevo Mensaje', {
-            body: `Mensaje cifrado recibido de [${senderCode}]`,
-            icon: './manifest.json'
-          });
-        } catch (_) {}
+        try { new Notification('CIPHER // Nuevo Mensaje', { body: `Mensaje cifrado recibido de [${senderCode}]` }); } catch (_) {}
       }
       showToast(`Nuevo mensaje de [${senderCode}]`);
     }
 
     function ensureChatExists(code) {
-      if (!chatsData[code]) {
-        chatsData[code] = { messages: [], approved: approvedChats.has(code), unread: 0 };
-      }
-      if (chatsData[code].unread === undefined) {
-        chatsData[code].unread = 0;
-      }
+      if (!chatsData[code]) chatsData[code] = { messages: [], approved: approvedChats.has(code), unread: 0 };
+      if (chatsData[code].unread === undefined) chatsData[code].unread = 0;
     }
 
     function openNewChatPrompt() {
       const code = prompt('Introduce el Código Único del nodo (Ej. CIPHER-A1B2C3):');
       if (!code) return;
       const target = code.trim().toUpperCase();
-      if (target === myCode) {
-        showToast('No puedes chatear contigo mismo');
-        return;
-      }
-      if (blockedChats.has(target)) {
-        showToast('Este código está bloqueado');
-        return;
-      }
+      if (target === myCode) return showToast('No puedes chatear contigo mismo');
+      if (blockedChats.has(target)) return showToast('Este código está bloqueado');
       openChat(target);
     }
 
     function openChat(code) {
-      currentTarget = code;
-      cancelReply();
-      ensureChatExists(code);
-      sendKeyExchange(code);
-      ensurePeerConnection(code, true);
-
-      chatsData[code].unread = 0;
-      saveLocalChats();
-
-      document.getElementById('activeChatTitle').textContent = `CHAT: ${code}`;
+      currentTarget = code; cancelReply(); ensureChatExists(code);
+      sendKeyExchange(code); ensurePeerConnection(code, true);
+      chatsData[code].unread = 0; saveLocalChats();
+      const fp = peerFingerprints[code] ? ` · FP:${peerFingerprints[code].slice(0, 8)}` : '';
+      document.getElementById('activeChatTitle').textContent = `CHAT: ${code}${fp}`;
       document.getElementById('typingIndicator').textContent = '';
       document.getElementById('homeView').classList.remove('active');
       document.getElementById('chatView').classList.add('active');
-
       const container = document.getElementById('chatMessages');
       container.innerHTML = '<div class="message system">Historial seguro cargado.</div>';
-
-      chatsData[code].messages.forEach(msg => {
-        appendMessageToDOM(msg.data, msg.type, msg.timer, msg.msgId, msg.sender, msg.status, msg.time, msg.reactions || []);
-      });
+      chatsData[code].messages.forEach(msg => appendMessageToDOM(msg.data, msg.type, msg.timer, msg.msgId, msg.sender, msg.status, msg.time, msg.reactions || []));
       container.scrollTop = container.scrollHeight;
       renderChatList();
     }
 
     function goToHome() {
-      currentTarget = '';
-      cancelReply();
+      currentTarget = ''; cancelReply();
       document.getElementById('chatView').classList.remove('active');
       document.getElementById('homeView').classList.add('active');
       renderChatList();
@@ -1816,136 +1327,80 @@
       const listEl = document.getElementById('chatList');
       const query = (document.getElementById('chatSearchInput')?.value || '').trim().toUpperCase();
       const codes = Object.keys(chatsData).filter(c => !query || c.includes(query));
-
       if (codes.length === 0) {
         listEl.innerHTML = '<div style="text-align:center; color:var(--text-muted); font-size:0.7rem; margin-top:20px;">No hay chats que coincidan.</div>';
         return;
       }
-
-      let html = '';
-      codes.forEach(code => {
-        const chat = chatsData[code];
-        const msgs = chat.messages || [];
+      listEl.innerHTML = codes.map(code => {
+        const msgs = chatsData[code].messages || [];
         const lastMsg = msgs.length > 0 ? msgs[msgs.length - 1].data.content : 'Solicitud pendiente';
         const preview = typeof lastMsg === 'string'
           ? (lastMsg.startsWith('data:audio') ? '🎙️ Nota de voz' : (lastMsg.startsWith('data:image') ? '🖼️ Imagen' : (lastMsg.startsWith('data:video') ? '🎥 Vídeo' : lastMsg.substring(0, 24))))
           : '[Archivo]';
-        const unreadCount = chat.unread || 0;
-        const unreadBadge = unreadCount > 0 ? `<span class="unread-badge">${unreadCount}</span>` : '';
-
-        html += `
-          <div class="chat-item">
-            <div class="chat-item-info" onclick="openChat('${code}')">
-              <h4>[${code}] ${unreadBadge}</h4>
-              <p>${escapeHTML(preview)}</p>
-            </div>
-            <div class="chat-item-actions">
-              <button class="btn-small-action" onclick="blockChat('${code}')">Bloquear</button>
-              <button class="btn-delete-chat" onclick="deleteChat('${code}')">Borrar</button>
-            </div>
+        const unreadBadge = (chatsData[code].unread || 0) > 0 ? `<span class="unread-badge">${chatsData[code].unread}</span>` : '';
+        return `<div class="chat-item">
+          <div class="chat-item-info" onclick="openChat('${code}')"><h4>[${code}] ${unreadBadge}</h4><p>${escapeHTML(preview)}</p></div>
+          <div class="chat-item-actions">
+            <button class="btn-small-action" onclick="blockChat('${code}')">Bloquear</button>
+            <button class="btn-delete-chat" onclick="deleteChat('${code}')">Borrar</button>
           </div>
-        `;
-      });
-      listEl.innerHTML = html;
+        </div>`;
+      }).join('');
     }
 
     function blockChat(code) {
       if (confirm(`¿Bloquear permanentemente a [${code}]?`)) {
-        blockedChats.add(code);
-        delete chatsData[code];
-        approvedChats.delete(code);
-        delete peerPubRegistry[code];
-        sessionAesKeys.delete(code);
-        saveLocalChats();
-        renderChatList();
-        showToast(`[${code}] bloqueado`);
+        blockedChats.add(code); delete chatsData[code]; approvedChats.delete(code);
+        delete peerPubRegistry[code]; delete peerFingerprints[code]; sessionAesKeys.delete(code);
+        saveLocalChats(); renderChatList(); showToast(`[${code}] bloqueado`);
       }
     }
 
     function blockRequester() {
       document.getElementById('requestModal').style.display = 'none';
       if (pendingRequester) {
-        blockedChats.add(pendingRequester);
-        delete chatsData[pendingRequester];
-        delete peerPubRegistry[pendingRequester];
-        sessionAesKeys.delete(pendingRequester);
-        saveLocalChats();
-        renderChatList();
-        showToast(`[${pendingRequester}] bloqueado`);
+        blockedChats.add(pendingRequester); delete chatsData[pendingRequester];
+        delete peerPubRegistry[pendingRequester]; delete peerFingerprints[pendingRequester]; sessionAesKeys.delete(pendingRequester);
+        saveLocalChats(); renderChatList(); showToast(`[${pendingRequester}] bloqueado`);
       }
-      pendingRequester = null;
-      pendingIncomingMsg = null;
+      pendingRequester = null; pendingIncomingMsg = null;
     }
 
     function deleteChat(code) {
       if (confirm(`¿Estás seguro de borrar el chat con [${code}]?`)) {
-        delete chatsData[code];
-        approvedChats.delete(code);
-        sessionAesKeys.delete(code);
-        saveLocalChats();
-        renderChatList();
-        showToast('Chat eliminado');
+        delete chatsData[code]; approvedChats.delete(code); sessionAesKeys.delete(code);
+        saveLocalChats(); renderChatList(); showToast('Chat eliminado');
       }
     }
 
     async function respondRequest(accepted) {
       document.getElementById('requestModal').style.display = 'none';
-      const targetReq = pendingRequester;
-      const queuedMsg = pendingIncomingMsg;
-      pendingRequester = null;
-      pendingIncomingMsg = null;
-
+      const targetReq = pendingRequester, queuedMsg = pendingIncomingMsg;
+      pendingRequester = null; pendingIncomingMsg = null;
       if (accepted && targetReq) {
-        approvedChats.add(targetReq);
-        ensureChatExists(targetReq);
-        chatsData[targetReq].approved = true;
+        approvedChats.add(targetReq); ensureChatExists(targetReq); chatsData[targetReq].approved = true;
         await sendKeyExchange(targetReq);
-
-        const respPkt = await signPacketObj({
-          type: 'chat_response',
-          from: myCode,
-          to: targetReq,
+        await dispatchPacket(await signPacketObj({
+          type: 'chat_response', from: myCode, to: targetReq,
           pubBundle: (mySignPubJwk && myEcdhPubJwk) ? { signPub: mySignPubJwk, ecdhPub: myEcdhPubJwk } : null,
-          accepted: true,
-          ttl: 3
-        });
-        await dispatchPacket(respPkt);
-
-        if (queuedMsg) {
-          await deliverDecryptedMessage(targetReq, queuedMsg);
-        } else {
-          await saveLocalChats();
-          renderChatList();
-        }
+          accepted: true, ttl: 3
+        }));
+        if (queuedMsg) await deliverDecryptedMessage(targetReq, queuedMsg);
+        else { await saveLocalChats(); renderChatList(); }
         ensurePeerConnection(targetReq, false);
         showToast(`Canal abierto con [${targetReq}]`);
       } else if (targetReq) {
-        const respPkt = await signPacketObj({
-          type: 'chat_response',
-          from: myCode,
-          to: targetReq,
-          accepted: false,
-          ttl: 3
-        });
-        await dispatchPacket(respPkt);
+        await dispatchPacket(await signPacketObj({ type: 'chat_response', from: myCode, to: targetReq, accepted: false, ttl: 3 }));
       }
     }
 
     async function sendAck(msgId, statusText, targetCode) {
-      const pkt = await signPacketObj({ type: 'ack', msgId, status: statusText, target: targetCode, to: targetCode, ttl: 3 });
-      dispatchPacket(pkt);
+      dispatchPacket(await signPacketObj({ type: 'ack', msgId, status: statusText, target: targetCode, to: targetCode, ttl: 3 }));
     }
 
     async function deriveKey(password, salt) {
-      const enc = new TextEncoder();
-      const keyMaterial = await crypto.subtle.importKey('raw', enc.encode(password), { name: 'PBKDF2' }, false, ['deriveKey']);
-      return crypto.subtle.deriveKey(
-        { name: 'PBKDF2', salt: salt, iterations: 150000, hash: 'SHA-256' },
-        keyMaterial,
-        { name: 'AES-GCM', length: 256 },
-        false,
-        ['encrypt', 'decrypt']
-      );
+      const keyMaterial = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), { name: 'PBKDF2' }, false, ['deriveKey']);
+      return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 210000, hash: 'SHA-256' }, keyMaterial, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
     }
 
     function setReply(msgId, previewText) {
@@ -1954,44 +1409,29 @@
       document.getElementById('replyBanner').style.display = 'flex';
       document.getElementById('messageInput').focus();
     }
-
-    function cancelReply() {
-      replyingTo = null;
-      document.getElementById('replyBanner').style.display = 'none';
-    }
+    function cancelReply() { replyingTo = null; document.getElementById('replyBanner').style.display = 'none'; }
 
     async function sendReaction(msgId, emoji) {
       if (!currentTarget) return;
       applyReactionToMessage(currentTarget, msgId, emoji, myCode);
       await saveLocalChats();
       try {
-        const encryptedPayload = await encryptWithSessionKey({ msgId, emoji }, currentTarget);
-        const pkt = await signPacketObj({ type: 'reaction', from: myCode, to: currentTarget, payload: encryptedPayload, ttl: 3 });
-        dispatchPacket(pkt);
-      } catch (e) {
-        console.error('Error enviando reacción:', e);
-      }
+        const pktId = 'pkt_' + Math.random().toString(36).substring(2, 11);
+        const encryptedPayload = await encryptWithSessionKey({ msgId, emoji }, currentTarget, `${myCode}|${currentTarget}|reaction|${pktId}`);
+        dispatchPacket(await signPacketObj({ type: 'reaction', from: myCode, to: currentTarget, pktId, payload: encryptedPayload, ttl: 3 }));
+      } catch (e) { console.error('Error enviando reacción:', e); }
     }
 
     function applyReactionToMessage(chatCode, msgId, emoji, reactorCode) {
-      const chat = chatsData[chatCode];
-      if (!chat) return;
-      const msgObj = chat.messages.find(m => m.msgId === msgId);
+      const msgObj = chatsData[chatCode]?.messages.find(m => m.msgId === msgId);
       if (!msgObj) return;
       msgObj.reactions = msgObj.reactions || [];
-      const existingIdx = msgObj.reactions.findIndex(r => r.by === reactorCode);
-      if (existingIdx >= 0) {
-        if (msgObj.reactions[existingIdx].emoji === emoji) {
-          msgObj.reactions.splice(existingIdx, 1);
-        } else {
-          msgObj.reactions[existingIdx].emoji = emoji;
-        }
-      } else {
-        msgObj.reactions.push({ by: reactorCode, emoji });
-      }
-      if (currentTarget === chatCode) {
-        renderReactionsDOM(msgId, msgObj.reactions);
-      }
+      const idx = msgObj.reactions.findIndex(r => r.by === reactorCode);
+      if (idx >= 0) {
+        if (msgObj.reactions[idx].emoji === emoji) msgObj.reactions.splice(idx, 1);
+        else msgObj.reactions[idx].emoji = emoji;
+      } else msgObj.reactions.push({ by: reactorCode, emoji });
+      if (currentTarget === chatCode) renderReactionsDOM(msgId, msgObj.reactions);
     }
 
     function renderReactionsDOM(msgId, reactions) {
@@ -1999,9 +1439,7 @@
       if (!box) return;
       const counts = {};
       reactions.forEach(r => { counts[r.emoji] = (counts[r.emoji] || 0) + 1; });
-      box.innerHTML = Object.entries(counts)
-        .map(([emo, cnt]) => `<span class="reaction-chip">${emo}${cnt > 1 ? ' ' + cnt : ''}</span>`)
-        .join('');
+      box.innerHTML = Object.entries(counts).map(([emo, cnt]) => `<span class="reaction-chip">${emo}${cnt > 1 ? ' ' + cnt : ''}</span>`).join('');
     }
 
     async function toggleVoiceRecording() {
@@ -2010,8 +1448,7 @@
       if (!isRecording) {
         try {
           const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          mediaRecorder = new MediaRecorder(stream);
-          audioChunks = [];
+          mediaRecorder = new MediaRecorder(stream); audioChunks = [];
           mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
           mediaRecorder.onstop = () => {
             const blob = new Blob(audioChunks, { type: 'audio/webm' });
@@ -2020,113 +1457,54 @@
             reader.readAsDataURL(blob);
             stream.getTracks().forEach(t => t.stop());
           };
-          mediaRecorder.start();
-          isRecording = true;
-          btn.classList.add('recording');
-          btn.textContent = '⏹️';
+          mediaRecorder.start(); isRecording = true; btn.classList.add('recording'); btn.textContent = '⏹️';
           showToast('Grabando nota de voz...');
-        } catch (_) {
-          showToast('Permiso de micrófono denegado');
-        }
+        } catch (_) { showToast('Permiso de micrófono denegado'); }
       } else {
-        mediaRecorder.stop();
-        isRecording = false;
-        btn.classList.remove('recording');
-        btn.textContent = '🎙️';
+        mediaRecorder.stop(); isRecording = false; btn.classList.remove('recording'); btn.textContent = '🎙️';
       }
     }
 
     async function sendMessageToTarget(targetCode, type, contentOverride = null, anonymousSender = false) {
       unlockAudioOnGesture();
-      if (!masterKey) {
-        showToast('Clave maestra requerida');
-        return false;
-      }
+      if (!masterKey) return showToast('Clave maestra requerida'), false;
       const cleanTarget = String(targetCode || '').trim().toUpperCase();
-      if (!cleanTarget || cleanTarget === myCode) {
-        showToast('Código destino inválido');
-        return false;
-      }
-
+      if (!cleanTarget || cleanTarget === myCode) return showToast('Código destino inválido'), false;
       const text = contentOverride !== null ? contentOverride : document.getElementById('messageInput').value.trim();
-      const timer = parseInt(document.getElementById('destructTimer').value) || 0;
-      const now = new Date();
-      const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-
       if (!text && type === 'text') return false;
-
+      const timer = parseInt(document.getElementById('destructTimer').value) || 0;
+      const timeString = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
       const senderLabel = anonymousSender ? 'ANON' : myCode;
       ensureChatExists(cleanTarget);
       const msgId = 'msg_' + Math.random().toString(36).substring(2, 9);
-      const replySnapshot = (currentTarget === cleanTarget && replyingTo) ? { ...replyingTo } : null;
-      const dataObj = {
-        id: msgId,
-        from: senderLabel,
-        type: type,
-        content: text,
-        timer: timer,
-        time: timeString,
-        replyTo: replySnapshot
-      };
-
+      const dataObj = { id: msgId, from: senderLabel, type, content: text, timer, time: timeString, replyTo: (currentTarget === cleanTarget && replyingTo) ? { ...replyingTo } : null };
       const bundle = (mySignPubJwk && myEcdhPubJwk) ? { signPub: mySignPubJwk, ecdhPub: myEcdhPubJwk } : null;
 
       if (!peerPubRegistry[cleanTarget]) {
         const reqId = 'pending_req_' + cleanTarget;
         chatsData[cleanTarget].messages.push({ data: dataObj, type: 'sent', timer, msgId: reqId, status: '⏳ SOLICITUD ENVIADA', time: timeString, reactions: [] });
         await saveLocalChats();
-        if (currentTarget === cleanTarget) {
-          appendMessageToDOM(dataObj, 'sent', timer, reqId, senderLabel, '⏳ SOLICITUD ENVIADA', timeString, []);
-        }
-        const reqPkt = await signPacketObj({
-          type: 'chat_request',
-          from: myCode,
-          to: cleanTarget,
-          pubBundle: bundle,
-          ttl: 3
-        });
-        await dispatchPacket(reqPkt);
-        renderChatList();
-        return true;
+        if (currentTarget === cleanTarget) appendMessageToDOM(dataObj, 'sent', timer, reqId, senderLabel, '⏳ SOLICITUD ENVIADA', timeString, []);
+        await dispatchPacket(await signPacketObj({ type: 'chat_request', from: myCode, to: cleanTarget, pubBundle: bundle, ttl: 3 }));
+        renderChatList(); return true;
       }
 
       chatsData[cleanTarget].messages.push({ data: dataObj, type: 'sent', timer, msgId, status: '⏳ EN ESPERA', time: timeString, reactions: [] });
       await saveLocalChats();
-      if (currentTarget === cleanTarget) {
-        appendMessageToDOM(dataObj, 'sent', timer, msgId, senderLabel, '⏳ EN ESPERA', timeString, []);
-      }
+      if (currentTarget === cleanTarget) appendMessageToDOM(dataObj, 'sent', timer, msgId, senderLabel, '⏳ EN ESPERA', timeString, []);
 
       try {
         await sendKeyExchange(cleanTarget);
-        const encryptedBase64 = await encryptWithSessionKey(dataObj, cleanTarget);
-        const pkt = await signPacketObj({
-          type: 'msg',
-          from: myCode,
-          to: cleanTarget,
-          pubBundle: bundle,
-          payload: encryptedBase64,
-          ttl: 3
-        });
-        await dispatchPacket(pkt);
-        if (currentTarget === cleanTarget) {
-          updateMessageStatus(msgId, '✓ CIFRADO');
-        }
-        renderChatList();
-        return true;
+        const pktId = 'pkt_' + Math.random().toString(36).substring(2, 11);
+        const encryptedBase64 = await encryptWithSessionKey(dataObj, cleanTarget, `${myCode}|${cleanTarget}|msg|${pktId}`);
+        await dispatchPacket(await signPacketObj({ type: 'msg', from: myCode, to: cleanTarget, pktId, pubBundle: bundle, payload: encryptedBase64, ttl: 3 }));
+        if (currentTarget === cleanTarget) updateMessageStatus(msgId, '✓ CIFRADO');
+        renderChatList(); return true;
       } catch (e) {
         console.error(e);
-        const reqPkt = await signPacketObj({
-          type: 'chat_request',
-          from: myCode,
-          to: cleanTarget,
-          pubBundle: bundle,
-          ttl: 3
-        });
-        await dispatchPacket(reqPkt);
+        await dispatchPacket(await signPacketObj({ type: 'chat_request', from: myCode, to: cleanTarget, pubBundle: bundle, ttl: 3 }));
         showToast('Solicitud de cifrado enviada');
-        if (currentTarget === cleanTarget) {
-          updateMessageStatus(msgId, '⏳ SOLICITUD');
-        }
+        if (currentTarget === cleanTarget) updateMessageStatus(msgId, '⏳ SOLICITUD');
         return true;
       }
     }
@@ -2134,25 +1512,22 @@
     async function sendMessage(type, contentOverride = null) {
       if (!currentTarget) return;
       const ok = await sendMessageToTarget(currentTarget, type, contentOverride, false);
-      if (ok && contentOverride === null) {
-        document.getElementById('messageInput').value = '';
-        cancelReply();
-      }
+      if (ok && contentOverride === null) { document.getElementById('messageInput').value = ''; cancelReply(); }
     }
 
     function handleMedia(input) {
       const file = input.files[0];
       if (!file) return;
+      if (file.size > MAX_RAW_MEDIA_BYTES) {
+        input.value = '';
+        return showToast('Archivo demasiado grande para el relé (máx. ~1.1 MB)');
+      }
       const reader = new FileReader();
-      reader.onload = function(e) {
+      reader.onload = (e) => {
         const dataUrl = e.target.result;
-        if (file.type.startsWith('image')) {
-          openMediaEditor('image', dataUrl);
-        } else if (file.type.startsWith('video')) {
-          openMediaEditor('video', dataUrl);
-        } else {
-          sendMessage('audio', dataUrl);
-        }
+        if (file.type.startsWith('image')) openMediaEditor('image', dataUrl);
+        else if (file.type.startsWith('video')) openMediaEditor('video', dataUrl);
+        else sendMessage('audio', dataUrl);
       };
       reader.readAsDataURL(file);
       input.value = '';
@@ -2164,19 +1539,15 @@
       document.getElementById('btnRotateImg').style.display = kind === 'image' ? 'block' : 'none';
       document.getElementById('videoTrimRow').style.display = kind === 'video' ? 'flex' : 'none';
       resetEditor();
-
       const stage = document.getElementById('editorStage');
-      if (kind === 'image') {
-        stage.innerHTML = `<img id="editorPreviewMedia" src="${dataUrl}">`;
-      } else {
+      if (kind === 'image') stage.innerHTML = `<img id="editorPreviewMedia" src="${dataUrl}">`;
+      else {
         stage.innerHTML = `<video id="editorPreviewMedia" controls src="${dataUrl}"></video>`;
         const vid = document.getElementById('editorPreviewMedia');
         vid.onloadedmetadata = () => {
-          const maxSec = Math.max(1, Math.floor(vid.duration || 30));
           const slider = document.getElementById('editStartSec');
-          slider.max = maxSec;
-          slider.value = 0;
-          document.getElementById('valStartSec').textContent = '0s';
+          slider.max = Math.max(1, Math.floor(vid.duration || 30));
+          slider.value = 0; document.getElementById('valStartSec').textContent = '0s';
         };
       }
       document.getElementById('mediaEditorModal').classList.add('active');
@@ -2184,8 +1555,7 @@
 
     function resetEditor() {
       draftMedia.rotation = 0;
-      document.getElementById('editBrightness').value = 100;
-      document.getElementById('editContrast').value = 100;
+      ['editBrightness', 'editContrast'].forEach(id => document.getElementById(id).value = 100);
       document.getElementById('editStartSec').value = 0;
       document.getElementById('valBrightness').textContent = '100%';
       document.getElementById('valContrast').textContent = '100%';
@@ -2193,34 +1563,21 @@
       applyEditorFilters();
     }
 
-    function rotateEditorImage() {
-      draftMedia.rotation = (draftMedia.rotation + 90) % 360;
-      applyEditorFilters();
-    }
-
+    function rotateEditorImage() { draftMedia.rotation = (draftMedia.rotation + 90) % 360; applyEditorFilters(); }
     function applyVideoTrim() {
       const sec = parseInt(document.getElementById('editStartSec').value, 10) || 0;
       document.getElementById('valStartSec').textContent = `${sec}s`;
       const vid = document.getElementById('editorPreviewMedia');
-      if (vid && vid.tagName === 'VIDEO') {
-        vid.currentTime = sec;
-      }
+      if (vid?.tagName === 'VIDEO') vid.currentTime = sec;
     }
-
     function applyEditorFilters() {
-      const b = document.getElementById('editBrightness').value;
-      const c = document.getElementById('editContrast').value;
-      document.getElementById('valBrightness').textContent = `${b}%`;
-      document.getElementById('valContrast').textContent = `${c}%`;
-
+      const b = document.getElementById('editBrightness').value, c = document.getElementById('editContrast').value;
+      document.getElementById('valBrightness').textContent = `${b}%`; document.getElementById('valContrast').textContent = `${c}%`;
       const el = document.getElementById('editorPreviewMedia');
       if (!el) return;
       el.style.filter = `brightness(${b}%) contrast(${c}%)`;
-      if (draftMedia.kind === 'image') {
-        el.style.transform = `rotate(${draftMedia.rotation}deg)`;
-      }
+      if (draftMedia.kind === 'image') el.style.transform = `rotate(${draftMedia.rotation}deg)`;
     }
-
     function closeMediaEditor() {
       document.getElementById('mediaEditorModal').classList.remove('active');
       document.getElementById('editorStage').innerHTML = '';
@@ -2231,167 +1588,80 @@
       if (!draftMedia.rawDataUrl || !draftMedia.kind) return;
       const b = parseInt(document.getElementById('editBrightness').value, 10) || 100;
       const c = parseInt(document.getElementById('editContrast').value, 10) || 100;
-
       if (draftMedia.kind === 'image') {
-        const img = new Image();
-        img.src = draftMedia.rawDataUrl;
+        const img = new Image(); img.src = draftMedia.rawDataUrl;
         img.onload = () => {
-          const canvas = document.createElement('canvas');
-          const MAX_SIDE = 640;
-          let w = img.width;
-          let h = img.height;
-          if (w > h) {
-            if (w > MAX_SIDE) { h *= MAX_SIDE / w; w = MAX_SIDE; }
-          } else {
-            if (h > MAX_SIDE) { w *= MAX_SIDE / h; h = MAX_SIDE; }
-          }
+          const canvas = document.createElement('canvas'), MAX_SIDE = 640;
+          let w = img.width, h = img.height;
+          if (w > h && w > MAX_SIDE) { h *= MAX_SIDE / w; w = MAX_SIDE; }
+          else if (h > MAX_SIDE) { w *= MAX_SIDE / h; h = MAX_SIDE; }
           const swap = draftMedia.rotation === 90 || draftMedia.rotation === 270;
-          canvas.width = swap ? h : w;
-          canvas.height = swap ? w : h;
+          canvas.width = swap ? h : w; canvas.height = swap ? w : h;
           const ctx = canvas.getContext('2d');
           ctx.filter = `brightness(${b}%) contrast(${c}%)`;
           ctx.translate(canvas.width / 2, canvas.height / 2);
           ctx.rotate((draftMedia.rotation * Math.PI) / 180);
           ctx.drawImage(img, -w / 2, -h / 2, w, h);
-          const editedDataUrl = canvas.toDataURL('image/jpeg', 0.65);
-          closeMediaEditor();
-          sendMessage('image', editedDataUrl);
+          const edited = canvas.toDataURL('image/jpeg', 0.65);
+          closeMediaEditor(); sendMessage('image', edited);
         };
-      } else if (draftMedia.kind === 'video') {
-        const videoPayload = draftMedia.rawDataUrl;
-        closeMediaEditor();
-        sendMessage('video', videoPayload);
-        showToast('Vídeo enviado');
+      } else {
+        const vid = draftMedia.rawDataUrl; closeMediaEditor(); sendMessage('video', vid); showToast('Vídeo enviado');
       }
     }
 
     function openMediaViewer(kind, src) {
-      currentViewerZoom = 1;
-      document.getElementById('viewerZoomSlider').value = 1;
-      document.getElementById('viewerZoomVal').textContent = '1.0x';
+      currentViewerZoom = 1; document.getElementById('viewerZoomSlider').value = 1; document.getElementById('viewerZoomVal').textContent = '1.0x';
       document.getElementById('viewerTitle').textContent = kind === 'image' ? 'IMAGEN (ZOOM)' : 'VÍDEO';
       document.getElementById('viewerZoomPanel').style.display = kind === 'image' ? 'flex' : 'none';
-
-      const stage = document.getElementById('viewerStage');
-      if (kind === 'image') {
-        stage.innerHTML = `<img id="viewerTarget" src="${src}" style="transform: scale(1);">`;
-      } else {
-        stage.innerHTML = `<video controls autoplay playsinline src="${src}"></video>`;
-      }
+      document.getElementById('viewerStage').innerHTML = kind === 'image'
+        ? `<img id="viewerTarget" src="${src}" style="transform: scale(1);">`
+        : `<video controls autoplay playsinline src="${src}"></video>`;
       document.getElementById('mediaViewerModal').classList.add('active');
     }
-
     function updateViewerZoom(val) {
       currentViewerZoom = parseFloat(val) || 1;
       document.getElementById('viewerZoomSlider').value = currentViewerZoom;
       document.getElementById('viewerZoomVal').textContent = `${currentViewerZoom.toFixed(1)}x`;
-      const img = document.getElementById('viewerTarget');
-      if (img) {
-        img.style.transform = `scale(${currentViewerZoom})`;
-      }
+      const img = document.getElementById('viewerTarget'); if (img) img.style.transform = `scale(${currentViewerZoom})`;
     }
+    function toggleDoubleTapZoom() { updateViewerZoom(currentViewerZoom > 1 ? 1 : 2.5); }
+    function closeMediaViewer() { document.getElementById('mediaViewerModal').classList.remove('active'); document.getElementById('viewerStage').innerHTML = ''; }
 
-    function toggleDoubleTapZoom() {
-      updateViewerZoom(currentViewerZoom > 1 ? 1 : 2.5);
-    }
-
-    function closeMediaViewer() {
-      document.getElementById('mediaViewerModal').classList.remove('active');
-      document.getElementById('viewerStage').innerHTML = '';
-    }
-
-    function openSuggestionsModal() {
-      document.getElementById('suggestionsModal').classList.add('active');
-    }
-
-    function closeSuggestionsModal() {
-      document.getElementById('suggestionsModal').classList.remove('active');
-    }
+    function openSuggestionsModal() { document.getElementById('suggestionsModal').classList.add('active'); }
+    function closeSuggestionsModal() { document.getElementById('suggestionsModal').classList.remove('active'); }
 
     async function sendSuggestionToCreator() {
       const txt = document.getElementById('suggestionInput').value.trim();
-      if (!txt) {
-        showToast('Escribe tu mensaje de ayuda o sugerencia');
-        return;
-      }
-      if (!masterKey) {
-        showToast('Desbloquea tu sesión primero');
-        return;
-      }
+      if (!txt) return showToast('Escribe tu mensaje de ayuda o sugerencia');
+      if (!masterKey) return showToast('Desbloquea tu sesión primero');
       const targetCode = (userSettings.suggestionsCode || CREATOR_SUPPORT_CODE).trim().toUpperCase();
-      if (!targetCode || targetCode === myCode) {
-        showToast('Configura el código del creador en Ajustes');
-        return;
-      }
-      const isAnon = document.getElementById('cfgAnonSuggest').checked;
-      const ok = await sendMessageToTarget(targetCode, 'text', `💡 Ayuda/Sugerencia: ${txt}`, isAnon);
-      if (ok) {
-        document.getElementById('suggestionInput').value = '';
-        closeSuggestionsModal();
-        showToast(`Enviado cifrado a [${targetCode}]`);
-      }
+      if (!targetCode || targetCode === myCode) return showToast('Configura el código del creador en Ajustes');
+      const ok = await sendMessageToTarget(targetCode, 'text', `💡 Ayuda/Sugerencia: ${txt}`, document.getElementById('cfgAnonSuggest').checked);
+      if (ok) { document.getElementById('suggestionInput').value = ''; closeSuggestionsModal(); showToast(`Enviado cifrado a [${targetCode}]`); }
     }
 
     async function saveSuggestionLocal() {
       const txt = document.getElementById('suggestionInput').value.trim();
-      if (!txt) {
-        showToast('Escribe una sugerencia primero');
-        return;
-      }
-      if (!masterKey) {
-        showToast('Desbloquea tu sesión primero');
-        return;
-      }
-      const targetKey = currentTarget || 'SUGERENCIAS';
-      ensureChatExists(targetKey);
+      if (!txt || !masterKey) return showToast(!masterKey ? 'Desbloquea tu sesión primero' : 'Escribe una sugerencia primero');
+      const targetKey = currentTarget || 'SUGERENCIAS'; ensureChatExists(targetKey);
       const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      chatsData[targetKey].messages.push({
-        data: { id: 'sug_' + Date.now(), from: myCode, type: 'text', content: `💡 Ayuda/Sugerencia: ${txt}`, timer: 0, time: nowStr },
-        type: 'sent',
-        timer: 0,
-        msgId: 'sug_' + Date.now(),
-        status: 'GUARDADO',
-        time: nowStr,
-        reactions: []
-      });
-      await saveLocalChats();
-      renderChatList();
-      document.getElementById('suggestionInput').value = '';
-      closeSuggestionsModal();
-      showToast('Guardado en bóveda local');
+      const id = 'sug_' + Date.now();
+      chatsData[targetKey].messages.push({ data: { id, from: myCode, type: 'text', content: `💡 Ayuda/Sugerencia: ${txt}`, timer: 0, time: nowStr }, type: 'sent', timer: 0, msgId: id, status: 'GUARDADO', time: nowStr, reactions: [] });
+      await saveLocalChats(); renderChatList(); document.getElementById('suggestionInput').value = ''; closeSuggestionsModal(); showToast('Guardado en bóveda local');
     }
 
     function appendMessageToDOM(data, type, timer, msgId, senderCode, initialStatus = '✓ ENVIADO', msgTime = '', reactions = []) {
-      const container = document.getElementById('chatMessages');
-      const div = document.createElement('div');
-      div.className = `message ${type}`;
-      if (msgId) div.id = msgId;
-
-      let innerHTML = '';
-      if (data.replyTo && data.replyTo.preview) {
-        innerHTML += `<div class="reply-quote">↩ ${escapeHTML(data.replyTo.preview)}</div>`;
-      }
-
+      const container = document.getElementById('chatMessages'), div = document.createElement('div');
+      div.className = `message ${type}`; if (msgId) div.id = msgId;
+      let innerHTML = data.replyTo?.preview ? `<div class="reply-quote">↩ ${escapeHTML(data.replyTo.preview)}</div>` : '';
       let plainPreview = '[Multimedia]';
-      if (data.type === 'text') {
-        plainPreview = data.content.substring(0, 40);
-        innerHTML += `<span>${escapeHTML(data.content)}</span>`;
-      } else if (data.type === 'image') {
-        plainPreview = '🖼️ Imagen';
-        innerHTML += `<div class="msg-media"><img src="${data.content}" onclick="openMediaViewer('image', this.src)"/></div>`;
-      } else if (data.type === 'video') {
-        plainPreview = '🎥 Vídeo';
-        innerHTML += `<div class="msg-media"><video controls src="${data.content}"></video></div>`;
-      } else if (data.type === 'audio') {
-        plainPreview = '🎙️ Audio';
-        innerHTML += `<div class="msg-media"><audio controls src="${data.content}"></audio></div>`;
-      }
-
+      if (data.type === 'text') { plainPreview = data.content.substring(0, 40); innerHTML += `<span>${escapeHTML(data.content)}</span>`; }
+      else if (data.type === 'image') { plainPreview = '🖼️ Imagen'; innerHTML += `<div class="msg-media"><img src="${data.content}" onclick="openMediaViewer('image', this.src)"/></div>`; }
+      else if (data.type === 'video') { plainPreview = '🎥 Vídeo'; innerHTML += `<div class="msg-media"><video controls src="${data.content}"></video></div>`; }
+      else if (data.type === 'audio') { plainPreview = '🎙️ Audio'; innerHTML += `<div class="msg-media"><audio controls src="${data.content}"></audio></div>`; }
       const displayTime = msgTime || data.time || new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      const metaLabel = type === 'sent' ? initialStatus : `De: ${senderCode}`;
-
-      innerHTML += `<div class="msg-reactions" id="reactions_${msgId}"></div>`;
-      innerHTML += `
+      innerHTML += `<div class="msg-reactions" id="reactions_${msgId}"></div>
         <div class="msg-toolbar">
           <button class="msg-tool-btn" onclick="setReply('${msgId}', '${escapeJS(plainPreview)}')">↩ Responder</button>
           ${data.type === 'image' ? `<button class="msg-tool-btn" onclick="openMediaViewer('image', document.querySelector('#${msgId} img')?.src || '')">🔍 Zoom</button>` : ''}
@@ -2399,104 +1669,53 @@
           <button class="msg-tool-btn" onclick="sendReaction('${msgId}', '👍')">👍</button>
           <button class="msg-tool-btn" onclick="sendReaction('${msgId}', '❤️')">❤️</button>
           <button class="msg-tool-btn" onclick="sendReaction('${msgId}', '🔥')">🔥</button>
-        </div>`;
-
-      innerHTML += `
-        <div class="msg-meta">
-          <span>${metaLabel}</span>
-          <span style="margin-left:auto; color:var(--text-muted);">${displayTime}</span>
-        </div>`;
-
-      div.innerHTML = innerHTML;
-      container.appendChild(div);
-      renderReactionsDOM(msgId, reactions);
-      container.scrollTop = container.scrollHeight;
-
+        </div>
+        <div class="msg-meta"><span>${type === 'sent' ? initialStatus : `De: ${senderCode}`}</span><span style="margin-left:auto; color:var(--text-muted);">${displayTime}</span></div>`;
+      div.innerHTML = innerHTML; container.appendChild(div);
+      renderReactionsDOM(msgId, reactions); container.scrollTop = container.scrollHeight;
       if (timer > 0 && type === 'received') {
-        let countdown = timer;
-        const metaDiv = div.querySelector('.msg-meta span');
+        let countdown = timer; const metaDiv = div.querySelector('.msg-meta span');
         const interval = setInterval(() => {
           countdown--;
           metaDiv.innerHTML = `<span style="color:var(--danger)">🔥 Destrucción en ${countdown}s</span>`;
-          if (countdown <= 0) {
-            clearInterval(interval);
-            div.remove();
-          }
+          if (countdown <= 0) { clearInterval(interval); div.remove(); }
         }, 1000);
       }
     }
 
     function updateMessageStatus(msgId, statusText) {
-      const el = document.getElementById(msgId);
-      if (el) {
-        const metaSpan = el.querySelector('.msg-meta span');
-        if (metaSpan) metaSpan.textContent = statusText;
-      }
+      const span = document.getElementById(msgId)?.querySelector('.msg-meta span');
+      if (span) span.textContent = statusText;
     }
 
-    function handleKey(e) {
-      if (e.key === 'Enter' && !e.shiftKey) {
-        e.preventDefault();
-        sendMessage('text');
-      }
-    }
+    function handleKey(e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage('text'); } }
 
     async function triggerKillSwitch() {
-      masterKey = '';
-      myCode = '';
-      currentTarget = '';
-      chatsData = {};
-      approvedChats.clear();
-      blockedChats.clear();
-      seenPackets.clear();
-      sessionAesKeys.clear();
-      peerPubRegistry = {};
-      signKeyPair = null;
-      ecdhKeyPair = null;
-      mySignPubJwk = null;
-      myEcdhPubJwk = null;
-      senderRateMap.clear();
-      rtcPeers.forEach(p => {
-        try { if (p.dc) p.dc.close(); } catch (_) {}
-        try { if (p.pc) p.pc.close(); } catch (_) {}
-      });
-      rtcPeers.clear();
-
+      masterKey = ''; myCode = ''; currentTarget = ''; purgeAllChatState(); seenPackets.clear(); senderRateMap.clear();
+      signKeyPair = null; ecdhKeyPair = null; mySignPubJwk = null; myEcdhPubJwk = null;
+      rtcPeers.forEach(p => { try { p.dc?.close(); p.pc?.close(); } catch (_) {} }); rtcPeers.clear();
       try { localStorage.clear(); } catch (_) {}
       try { await idbClear(); } catch (_) {}
-
-      document.getElementById('chatMessages').innerHTML = '<div class="message system" style="color:var(--danger)">⚠️ PURGA DE SEGURIDAD EJECUTADA. BOVEDA DESTRUIDA.</div>';
-      document.getElementById('chatList').innerHTML = '';
-      document.getElementById('editorStage').innerHTML = '';
-      document.getElementById('viewerStage').innerHTML = '';
-
-      if (socket) {
-        try { socket.onclose = null; socket.close(); } catch (_) {}
-        socket = null;
+      if ('caches' in window) {
+        try { const keys = await caches.keys(); await Promise.all(keys.map(k => caches.delete(k))); } catch (_) {}
       }
-
-      document.getElementById('chatView').classList.remove('active');
-      document.getElementById('homeView').classList.remove('active');
+      document.getElementById('chatMessages').innerHTML = '<div class="message system" style="color:var(--danger)">⚠️ PURGA DE SEGURIDAD EJECUTADA. BOVEDA DESTRUIDA.</div>';
+      document.getElementById('editorStage').innerHTML = ''; document.getElementById('viewerStage').innerHTML = '';
+      if (socket) { try { socket.onclose = null; socket.close(); } catch (_) {} socket = null; }
+      ['chatView', 'homeView'].forEach(id => document.getElementById(id).classList.remove('active'));
       document.getElementById('authView').classList.add('active');
       showToast('Dispositivo esterilizado');
     }
 
     function showToast(msg) {
       const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.style.display = 'block';
+      toast.textContent = msg; toast.style.display = 'block';
       setTimeout(() => { toast.style.display = 'none'; }, 2000);
     }
-
     function escapeHTML(str) {
-      return String(str).replace(/[&<>'"]/g,
-        tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
-      );
+      return String(str).replace(/[&<>'"]/g, tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag));
     }
-
-    function escapeJS(str) {
-      return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, ' ');
-    }
+    function escapeJS(str) { return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, ' '); }
   </script>
 </body>
 </html>
