@@ -240,8 +240,10 @@
       font-size: 0.72rem;
       gap: 6px;
     }
-    .chat-title-wrap { display: flex; flex-direction: column; align-items: center; }
+    .chat-title-wrap { display: flex; flex-direction: column; align-items: center; min-width: 0; flex: 1; }
+    .chat-title-wrap span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
     .typing-indicator { font-size: 0.56rem; color: var(--emerald); height: 12px; }
+    .chat-top-actions { display: flex; align-items: center; gap: 4px; }
 
     .btn-back {
       background: transparent;
@@ -251,6 +253,8 @@
       border-radius: 4px;
       cursor: pointer;
     }
+    .btn-back.verified { border-color: var(--emerald); color: var(--emerald); }
+    .btn-back.warning { border-color: var(--warning); color: var(--warning); }
 
     .request-modal {
       position: fixed;
@@ -468,16 +472,19 @@
           <span id="activeChatTitle" style="color:var(--cyan); font-weight:bold;">CHAT</span>
           <span class="typing-indicator" id="typingIndicator"></span>
         </div>
-        <select id="destructTimer" style="background:var(--bg-main); border:1px solid var(--border); color:var(--cyan); font-size:0.62rem; padding:2px; border-radius:3px;">
-          <option value="0">⏳ Fijo</option>
-          <option value="10">🔥 10s</option>
-          <option value="30">🔥 30s</option>
-          <option value="60">🔥 60s</option>
-        </select>
+        <div class="chat-top-actions">
+          <button class="btn-back" id="btnVerifyFp" onclick="openFingerprintModal()" title="Verificar huella">🛡️</button>
+          <select id="destructTimer" style="background:var(--bg-main); border:1px solid var(--border); color:var(--cyan); font-size:0.62rem; padding:2px; border-radius:3px;">
+            <option value="0">⏳ Fijo</option>
+            <option value="10">🔥 10s</option>
+            <option value="30">🔥 30s</option>
+            <option value="60">🔥 60s</option>
+          </select>
+        </div>
       </div>
 
       <div class="chat-messages" id="chatMessages">
-        <div class="message system">Canal seguro cifrado (ECDH + AES-256-GCM + AAD + ECDSA).</div>
+        <div class="message system">Canal seguro cifrado (ECDH Efímero + AES-256-GCM + AAD + ECDSA).</div>
       </div>
 
       <div class="reply-banner" id="replyBanner">
@@ -508,6 +515,35 @@
     </div>
   </div>
 
+  <!-- Modal Verificación de Huella (Anti-MITM) -->
+  <div class="overlay-modal" id="fingerprintModal">
+    <div class="modal-header">
+      <span>🛡️ VERIFICACIÓN DE IDENTIDAD</span>
+      <button class="btn-back" onclick="closeFingerprintModal()">✕ Cerrar</button>
+    </div>
+    <div class="controls-panel" style="flex:1; justify-content:center; gap:12px;">
+      <p style="color:var(--text-muted); line-height:1.4;">
+        Compara este código con tu contacto por un canal externo. Si cambia tras haberlo verificado, podría haber un intento de interceptación.
+      </p>
+      <div class="setting-row">
+        <span>Contacto:</span>
+        <strong id="fpTargetCode" style="color:var(--cyan);">---</strong>
+      </div>
+      <div class="setting-row">
+        <span>Huella (SHA-256):</span>
+        <strong id="fpValue" style="color:var(--emerald); letter-spacing:1px;">NO DISPONIBLE</strong>
+      </div>
+      <div class="setting-row">
+        <span>Estado:</span>
+        <span id="fpStatusBadge" style="color:var(--warning);">Pendiente de intercambio</span>
+      </div>
+    </div>
+    <div class="editor-actions">
+      <button class="btn-sec" onclick="requestFreshKeyExchange()">🔄 Reintercambiar Claves</button>
+      <button class="btn-pri" onclick="markFingerprintVerified()">✓ MARCAR VERIFICADA</button>
+    </div>
+  </div>
+
   <!-- Modal Configuración Personalizada -->
   <div class="overlay-modal" id="settingsModal">
     <div class="modal-header">
@@ -520,9 +556,6 @@
         <select id="cfgLang" onchange="applyLanguage(this.value)">
           <option value="es">Español</option>
           <option value="en">English</option>
-          <option value="fr">Français</option>
-          <option value="pt">Português</option>
-          <option value="de">Deutsch</option>
         </select>
       </div>
       <div class="setting-row">
@@ -635,10 +668,11 @@
     const WS_URL = 'wss://app-cipher.onrender.com';
     const CREATOR_SUPPORT_CODE = 'CIPHER-CREATOR';
     const MESH_CHANNEL_NAME = 'CIPHER_MESH_V1';
-    const RTC_CONFIG = { iceServers: [] }; // Sin STUN externo para evitar fuga de IP
+    const RTC_CONFIG = { iceServers: [] };
     const MAX_PACKET_BYTES = 1_500_000;
-    const MAX_RAW_MEDIA_BYTES = 1_100_000;
-    const MAX_MSGS_PER_WINDOW = 25;
+    const CHUNK_SIZE_CHARS = 90_000; // Seguro bajo el límite de 256 KB del relé
+    const MAX_RAW_MEDIA_BYTES = 6_000_000; // Hasta ~6 MB fragmentados en chunks cifrados
+    const MAX_MSGS_PER_WINDOW = 60;
     const RATE_WINDOW_MS = 3000;
     const DB_NAME = 'CIPHER_VAULT_DB';
     const DB_STORE = 'vault_store';
@@ -675,7 +709,9 @@
     let mediaRecorder = null, audioChunks = [], isRecording = false;
     let lastTypingSent = 0, typingTimeout = null, seenPackets = new Set(), rtcPeers = new Map(), senderRateMap = new Map();
     let signKeyPair = null, ecdhKeyPair = null, mySignPubJwk = null, myEcdhPubJwk = null;
-    let peerPubRegistry = {}, peerFingerprints = {}, sessionAesKeys = new Map();
+    let ephemeralSessions = new Map(); // partnerCode -> { myPair, myPubJwk, peerPubJwk, seq }
+    let peerPubRegistry = {}, peerFingerprints = {}, verifiedFingerprints = {};
+    let chunkAssembler = new Map(); // transferId -> { meta, total, chunks: [], expiresAt }
     let draftMedia = { kind: null, rawDataUrl: null, rotation: 0 }, currentViewerZoom = 1;
 
     function openVaultDB() {
@@ -733,10 +769,11 @@
 
     function purgeAllChatState() {
       chatsData = {}; approvedChats.clear(); blockedChats.clear();
-      peerPubRegistry = {}; peerFingerprints = {}; sessionAesKeys.clear();
+      peerPubRegistry = {}; peerFingerprints = {}; verifiedFingerprints = {};
+      ephemeralSessions.clear(); chunkAssembler.clear();
       pendingRequester = null; pendingIncomingMsg = null; currentTarget = '';
       cancelReply();
-      document.getElementById('chatMessages').innerHTML = '<div class="message system">Canal seguro cifrado (ECDH + AES-256-GCM + AAD + ECDSA).</div>';
+      document.getElementById('chatMessages').innerHTML = '<div class="message system">Canal seguro cifrado (ECDH Efímero + AES-256-GCM + AAD + ECDSA).</div>';
       document.getElementById('chatList').innerHTML = '<div style="text-align:center; color:var(--text-muted); font-size:0.7rem; margin-top:20px;">No hay chats activos. Pulsa "+ Nuevo Chat".</div>';
     }
 
@@ -744,6 +781,65 @@
       const data = new TextEncoder().encode(JSON.stringify({ s: pubBundle.signPub, e: pubBundle.ecdhPub }));
       const buf = await crypto.subtle.digest('SHA-256', data);
       return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 16).toUpperCase();
+    }
+
+    function updateChatHeaderTitle(code) {
+      const fp = peerFingerprints[code];
+      const verified = fp && verifiedFingerprints[code] === fp;
+      const suffix = fp ? ` · ${verified ? '✓' : '?'}FP:${fp.slice(0, 6)}` : '';
+      document.getElementById('activeChatTitle').textContent = `CHAT: ${code}${suffix}`;
+      const btn = document.getElementById('btnVerifyFp');
+      btn.className = 'btn-back ' + (verified ? 'verified' : (fp ? 'warning' : ''));
+    }
+
+    function openFingerprintModal() {
+      if (!currentTarget) return;
+      const fp = peerFingerprints[currentTarget] || '';
+      const verified = fp && verifiedFingerprints[currentTarget] === fp;
+      document.getElementById('fpTargetCode').textContent = currentTarget;
+      document.getElementById('fpValue').textContent = fp ? fp.match(/.{1,4}/g).join('-') : 'SIN CLAVE AÚN';
+      const badge = document.getElementById('fpStatusBadge');
+      if (!fp) { badge.textContent = 'Pendiente de intercambio'; badge.style.color = 'var(--warning)'; }
+      else if (verified) { badge.textContent = '✓ Verificada por ti'; badge.style.color = 'var(--emerald)'; }
+      else { badge.textContent = '⚠️ Sin verificar (TOFU)'; badge.style.color = 'var(--cyan)'; }
+      document.getElementById('fingerprintModal').classList.add('active');
+    }
+
+    function closeFingerprintModal() { document.getElementById('fingerprintModal').classList.remove('active'); }
+
+    async function markFingerprintVerified() {
+      if (!currentTarget || !peerFingerprints[currentTarget]) return showToast('Espera a recibir la clave del contacto');
+      verifiedFingerprints[currentTarget] = peerFingerprints[currentTarget];
+      await saveLocalChats();
+      updateChatHeaderTitle(currentTarget);
+      openFingerprintModal();
+      showToast('Huella marcada como verificada');
+    }
+
+    async function requestFreshKeyExchange() {
+      if (!currentTarget) return;
+      await rotateEphemeralSession(currentTarget);
+      await sendKeyExchange(currentTarget);
+      showToast('Sesión efímera rotada y enviada');
+    }
+
+    async function rotateEphemeralSession(partnerCode) {
+      const pair = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveKey', 'deriveBits']);
+      const pubJwk = await crypto.subtle.exportKey('jwk', pair.publicKey);
+      const prev = ephemeralSessions.get(partnerCode) || {};
+      ephemeralSessions.set(partnerCode, {
+        myPair: pair,
+        myPubJwk: pubJwk,
+        peerPubJwk: prev.peerPubJwk || null,
+        seq: (prev.seq || 0) + 1
+      });
+    }
+
+    async function ensureEphemeralSession(partnerCode) {
+      if (!ephemeralSessions.has(partnerCode)) {
+        await rotateEphemeralSession(partnerCode);
+      }
+      return ephemeralSessions.get(partnerCode);
     }
 
     async function resetIdentityFromAuth() {
@@ -852,6 +948,7 @@
         myEcdhPubJwk = existingVault.ecdhKeys.pub;
         peerPubRegistry = existingVault.peerPubs || {};
         peerFingerprints = existingVault.peerFingerprints || {};
+        verifiedFingerprints = existingVault.verifiedFingerprints || {};
         return;
       }
       signKeyPair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
@@ -862,14 +959,14 @@
       localStorage.setItem('cipher_my_code', myCode);
       mySignPubJwk = await crypto.subtle.exportKey('jwk', signKeyPair.publicKey);
       myEcdhPubJwk = await crypto.subtle.exportKey('jwk', ecdhKeyPair.publicKey);
-      peerPubRegistry = {}; peerFingerprints = {};
+      peerPubRegistry = {}; peerFingerprints = {}; verifiedFingerprints = {};
     }
 
     function canonicalPacketString(pkt) {
       return JSON.stringify({
         type: pkt.type || '', from: pkt.from || '', to: pkt.to || '', pktId: pkt.pktId || '',
-        payload: pkt.payload || '', pubBundle: pkt.pubBundle || null, msgId: pkt.msgId || '',
-        status: pkt.status || '', target: pkt.target || '',
+        payload: pkt.payload || '', pubBundle: pkt.pubBundle || null, ephPub: pkt.ephPub || null,
+        msgId: pkt.msgId || '', status: pkt.status || '', target: pkt.target || '',
         accepted: typeof pkt.accepted === 'boolean' ? pkt.accepted : null
       });
     }
@@ -895,30 +992,46 @@
       const fp = await computeBundleFingerprint(pubBundle);
       if (peerFingerprints[peerCode] && peerFingerprints[peerCode] !== fp) {
         showToast(`⚠️ Cambio de clave detectado en [${peerCode}] (FP: ${fp})`);
+        if (currentTarget === peerCode) updateChatHeaderTitle(peerCode);
         return false;
       }
       peerFingerprints[peerCode] = fp;
       peerPubRegistry[peerCode] = { signPub: pubBundle.signPub, ecdhPub: pubBundle.ecdhPub };
-      sessionAesKeys.delete(peerCode);
+      if (currentTarget === peerCode) updateChatHeaderTitle(peerCode);
       return true;
     }
 
-    async function deriveMessageAesKey(partnerCode, saltBytes) {
+    async function deriveMessageAesKey(partnerCode, saltBytes, ephPeerJwk = null) {
       const peerInfo = peerPubRegistry[partnerCode];
-      if (!peerInfo || !peerInfo.ecdhPub || !ecdhKeyPair) return null;
-      const peerEcdhKey = await crypto.subtle.importKey('jwk', peerInfo.ecdhPub, { name: 'ECDH', namedCurve: 'P-256' }, false, []);
-      const sharedBits = await crypto.subtle.deriveBits({ name: 'ECDH', public: peerEcdhKey }, ecdhKeyPair.privateKey, 256);
-      const hkdfBase = await crypto.subtle.importKey('raw', sharedBits, { name: 'HKDF' }, false, ['deriveKey']);
+      const session = await ensureEphemeralSession(partnerCode);
+      const remoteEcdhJwk = ephPeerJwk || session.peerPubJwk || peerInfo?.ecdhPub;
+      if (!remoteEcdhJwk || !ecdhKeyPair) return null;
+
+      const peerIdentityKey = await crypto.subtle.importKey('jwk', remoteEcdhJwk, { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+      const staticShared = await crypto.subtle.deriveBits({ name: 'ECDH', public: peerIdentityKey }, ecdhKeyPair.privateKey, 256);
+
+      let materialBytes = new Uint8Array(staticShared);
+      if (session.myPair && ephPeerJwk) {
+        const peerEphKey = await crypto.subtle.importKey('jwk', ephPeerJwk, { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+        const ephShared = await crypto.subtle.deriveBits({ name: 'ECDH', public: peerEphKey }, session.myPair.privateKey, 256);
+        const merged = new Uint8Array(staticShared.byteLength + ephShared.byteLength);
+        merged.set(new Uint8Array(staticShared), 0);
+        merged.set(new Uint8Array(ephShared), staticShared.byteLength);
+        materialBytes = merged;
+      }
+
+      const hkdfBase = await crypto.subtle.importKey('raw', materialBytes, { name: 'HKDF' }, false, ['deriveKey']);
       const sortedPair = [myCode, partnerCode].sort().join(':');
       return crypto.subtle.deriveKey(
-        { name: 'HKDF', hash: 'SHA-256', salt: saltBytes, info: new TextEncoder().encode('CIPHER_MSG_V3_' + sortedPair) },
+        { name: 'HKDF', hash: 'SHA-256', salt: saltBytes, info: new TextEncoder().encode('CIPHER_HYBRID_V4_' + sortedPair) },
         hkdfBase, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']
       );
     }
 
     async function encryptWithSessionKey(dataObj, partnerCode, aadStr = '') {
+      const session = await ensureEphemeralSession(partnerCode);
       const salt = crypto.getRandomValues(new Uint8Array(16));
-      const aesKey = await deriveMessageAesKey(partnerCode, salt);
+      const aesKey = await deriveMessageAesKey(partnerCode, salt, session.peerPubJwk);
       if (!aesKey) throw new Error('Sin clave ECDH con ' + partnerCode);
       const iv = crypto.getRandomValues(new Uint8Array(12));
       const cipherBuf = await crypto.subtle.encrypt(
@@ -926,24 +1039,27 @@
         aesKey, new TextEncoder().encode(JSON.stringify(dataObj))
       );
       const combined = new Uint8Array(salt.length + iv.length + cipherBuf.byteLength);
-      combined.set(salt, 0);
-      combined.set(iv, salt.length);
-      combined.set(new Uint8Array(cipherBuf), salt.length + iv.length);
-      return btoa(String.fromCharCode(...combined));
+      combined.set(salt, 0); combined.set(iv, salt.length); combined.set(new Uint8Array(cipherBuf), salt.length + iv.length);
+      return { payload: btoa(String.fromCharCode(...combined)), ephPub: session.myPubJwk };
     }
 
-    async function decryptWithSessionKey(base64Payload, partnerCode, aadStr = '') {
+    async function decryptWithSessionKey(base64Payload, partnerCode, aadStr = '', ephPeerJwk = null) {
       const combined = Uint8Array.from(atob(base64Payload), c => c.charCodeAt(0));
       const salt = combined.slice(0, 16);
       const iv = combined.slice(16, 28);
       const data = combined.slice(28);
-      const aesKey = await deriveMessageAesKey(partnerCode, salt);
+      const aesKey = await deriveMessageAesKey(partnerCode, salt, ephPeerJwk);
       if (!aesKey) throw new Error('Sin clave ECDH para ' + partnerCode);
       const plainBuf = await crypto.subtle.decrypt(
         { name: 'AES-GCM', iv, additionalData: new TextEncoder().encode(aadStr) },
         aesKey, data
       );
-      return JSON.parse(new TextDecoder().decode(plainBuf));
+      const plain = JSON.parse(new TextDecoder().decode(plainBuf));
+      if (ephPeerJwk) {
+        const s = await ensureEphemeralSession(partnerCode);
+        s.peerPubJwk = ephPeerJwk;
+      }
+      return plain;
     }
 
     document.addEventListener('visibilitychange', () => {
@@ -1034,7 +1150,7 @@
         const ecdhPrivJwk = ecdhKeyPair?.privateKey ? await crypto.subtle.exportKey('jwk', ecdhKeyPair.privateKey) : null;
         const payload = JSON.stringify({
           chats: chatsData, approved: [...approvedChats], blocked: [...blockedChats],
-          settings: userSettings, peerPubs: peerPubRegistry, peerFingerprints,
+          settings: userSettings, peerPubs: peerPubRegistry, peerFingerprints, verifiedFingerprints,
           signKeys: (mySignPubJwk && signPrivJwk) ? { pub: mySignPubJwk, priv: signPrivJwk } : null,
           ecdhKeys: (myEcdhPubJwk && ecdhPrivJwk) ? { pub: myEcdhPubJwk, priv: ecdhPrivJwk } : null
         });
@@ -1050,9 +1166,11 @@
 
     async function sendKeyExchange(targetCode) {
       if (!mySignPubJwk || !myEcdhPubJwk || !targetCode || targetCode === myCode) return;
+      const session = await ensureEphemeralSession(targetCode);
       await dispatchPacket(await signPacketObj({
         type: 'key_exchange', from: myCode, to: targetCode,
-        pubBundle: { signPub: mySignPubJwk, ecdhPub: myEcdhPubJwk }, ttl: 3
+        pubBundle: { signPub: mySignPubJwk, ecdhPub: myEcdhPubJwk },
+        ephPub: session.myPubJwk, ttl: 3
       }));
     }
 
@@ -1161,7 +1279,7 @@
         if (rawPacket.pktId) {
           if (seenPackets.has(rawPacket.pktId)) return;
           seenPackets.add(rawPacket.pktId);
-          if (seenPackets.size > 2000) seenPackets = new Set([...seenPackets].slice(-1000));
+          if (seenPackets.size > 4000) seenPackets = new Set([...seenPackets].slice(-2000));
         }
         const senderUpper = String(rawPacket.from || '').toUpperCase();
         const targetUpper = String(rawPacket.to || '').toUpperCase();
@@ -1179,6 +1297,10 @@
           if (await verifyPacketSig(rawPacket, rawPacket.pubBundle.signPub)) {
             if (await registerPeerBundle(senderUpper, rawPacket.pubBundle)) await saveLocalChats();
           }
+        }
+        if (rawPacket.ephPub) {
+          const s = await ensureEphemeralSession(senderUpper);
+          s.peerPubJwk = rawPacket.ephPub;
         }
         if (rawPacket.type === 'key_exchange') return;
 
@@ -1213,7 +1335,7 @@
           return;
         }
         if (rawPacket.type === 'reaction') {
-          const rData = await decryptWithSessionKey(rawPacket.payload, senderUpper, `${senderUpper}|${targetUpper}|reaction|${rawPacket.pktId}`);
+          const rData = await decryptWithSessionKey(rawPacket.payload, senderUpper, `${senderUpper}|${targetUpper}|reaction|${rawPacket.pktId}`, rawPacket.ephPub);
           applyReactionToMessage(senderUpper, rData.msgId, rData.emoji, senderUpper);
           await saveLocalChats();
           return;
@@ -1239,8 +1361,27 @@
           updateMessageStatus(rawPacket.msgId, rawPacket.status);
           return;
         }
+        if (rawPacket.type === 'media_chunk') {
+          const chunkObj = await decryptWithSessionKey(rawPacket.payload, senderUpper, `${senderUpper}|${targetUpper}|media_chunk|${rawPacket.pktId}`, rawPacket.ephPub);
+          const { transferId, index, total, part, meta } = chunkObj;
+          let entry = chunkAssembler.get(transferId);
+          if (!entry) {
+            entry = { meta, total, chunks: new Array(total), received: 0, expiresAt: Date.now() + 120_000 };
+            chunkAssembler.set(transferId, entry);
+          }
+          if (!entry.chunks[index]) {
+            entry.chunks[index] = part;
+            entry.received += 1;
+          }
+          if (entry.received === entry.total) {
+            const fullContent = entry.chunks.join('');
+            chunkAssembler.delete(transferId);
+            await deliverDecryptedMessage(senderUpper, { ...entry.meta, content: fullContent });
+          }
+          return;
+        }
         if (rawPacket.type === 'msg') {
-          const decrypted = await decryptWithSessionKey(rawPacket.payload, senderUpper, `${senderUpper}|${targetUpper}|msg|${rawPacket.pktId}`);
+          const decrypted = await decryptWithSessionKey(rawPacket.payload, senderUpper, `${senderUpper}|${targetUpper}|msg|${rawPacket.pktId}`, rawPacket.ephPub);
           ensureChatExists(senderUpper);
           if (!approvedChats.has(senderUpper)) {
             pendingRequester = senderUpper; pendingIncomingMsg = decrypted;
@@ -1304,8 +1445,7 @@
       currentTarget = code; cancelReply(); ensureChatExists(code);
       sendKeyExchange(code); ensurePeerConnection(code, true);
       chatsData[code].unread = 0; saveLocalChats();
-      const fp = peerFingerprints[code] ? ` · FP:${peerFingerprints[code].slice(0, 8)}` : '';
-      document.getElementById('activeChatTitle').textContent = `CHAT: ${code}${fp}`;
+      updateChatHeaderTitle(code);
       document.getElementById('typingIndicator').textContent = '';
       document.getElementById('homeView').classList.remove('active');
       document.getElementById('chatView').classList.add('active');
@@ -1351,7 +1491,8 @@
     function blockChat(code) {
       if (confirm(`¿Bloquear permanentemente a [${code}]?`)) {
         blockedChats.add(code); delete chatsData[code]; approvedChats.delete(code);
-        delete peerPubRegistry[code]; delete peerFingerprints[code]; sessionAesKeys.delete(code);
+        delete peerPubRegistry[code]; delete peerFingerprints[code]; delete verifiedFingerprints[code];
+        ephemeralSessions.delete(code);
         saveLocalChats(); renderChatList(); showToast(`[${code}] bloqueado`);
       }
     }
@@ -1360,7 +1501,8 @@
       document.getElementById('requestModal').style.display = 'none';
       if (pendingRequester) {
         blockedChats.add(pendingRequester); delete chatsData[pendingRequester];
-        delete peerPubRegistry[pendingRequester]; delete peerFingerprints[pendingRequester]; sessionAesKeys.delete(pendingRequester);
+        delete peerPubRegistry[pendingRequester]; delete peerFingerprints[pendingRequester]; delete verifiedFingerprints[pendingRequester];
+        ephemeralSessions.delete(pendingRequester);
         saveLocalChats(); renderChatList(); showToast(`[${pendingRequester}] bloqueado`);
       }
       pendingRequester = null; pendingIncomingMsg = null;
@@ -1368,7 +1510,7 @@
 
     function deleteChat(code) {
       if (confirm(`¿Estás seguro de borrar el chat con [${code}]?`)) {
-        delete chatsData[code]; approvedChats.delete(code); sessionAesKeys.delete(code);
+        delete chatsData[code]; approvedChats.delete(code); ephemeralSessions.delete(code);
         saveLocalChats(); renderChatList(); showToast('Chat eliminado');
       }
     }
@@ -1379,11 +1521,11 @@
       pendingRequester = null; pendingIncomingMsg = null;
       if (accepted && targetReq) {
         approvedChats.add(targetReq); ensureChatExists(targetReq); chatsData[targetReq].approved = true;
-        await sendKeyExchange(targetReq);
+        const session = await ensureEphemeralSession(targetReq);
         await dispatchPacket(await signPacketObj({
           type: 'chat_response', from: myCode, to: targetReq,
           pubBundle: (mySignPubJwk && myEcdhPubJwk) ? { signPub: mySignPubJwk, ecdhPub: myEcdhPubJwk } : null,
-          accepted: true, ttl: 3
+          ephPub: session.myPubJwk, accepted: true, ttl: 3
         }));
         if (queuedMsg) await deliverDecryptedMessage(targetReq, queuedMsg);
         else { await saveLocalChats(); renderChatList(); }
@@ -1417,8 +1559,8 @@
       await saveLocalChats();
       try {
         const pktId = 'pkt_' + Math.random().toString(36).substring(2, 11);
-        const encryptedPayload = await encryptWithSessionKey({ msgId, emoji }, currentTarget, `${myCode}|${currentTarget}|reaction|${pktId}`);
-        dispatchPacket(await signPacketObj({ type: 'reaction', from: myCode, to: currentTarget, pktId, payload: encryptedPayload, ttl: 3 }));
+        const enc = await encryptWithSessionKey({ msgId, emoji }, currentTarget, `${myCode}|${currentTarget}|reaction|${pktId}`);
+        dispatchPacket(await signPacketObj({ type: 'reaction', from: myCode, to: currentTarget, pktId, ephPub: enc.ephPub, payload: enc.payload, ttl: 3 }));
       } catch (e) { console.error('Error enviando reacción:', e); }
     }
 
@@ -1465,6 +1607,22 @@
       }
     }
 
+    async function sendChunkedMedia(cleanTarget, dataObj, bundle) {
+      const content = String(dataObj.content || '');
+      const total = Math.max(1, Math.ceil(content.length / CHUNK_SIZE_CHARS));
+      const transferId = 'tr_' + Math.random().toString(36).substring(2, 11);
+      const meta = { id: dataObj.id, from: dataObj.from, type: dataObj.type, timer: dataObj.timer, time: dataObj.time, replyTo: dataObj.replyTo };
+
+      for (let i = 0; i < total; i++) {
+        const part = content.slice(i * CHUNK_SIZE_CHARS, (i + 1) * CHUNK_SIZE_CHARS);
+        const pktId = 'pkt_' + Math.random().toString(36).substring(2, 11);
+        const enc = await encryptWithSessionKey({ transferId, index: i, total, part, meta }, cleanTarget, `${myCode}|${cleanTarget}|media_chunk|${pktId}`);
+        await dispatchPacket(await signPacketObj({
+          type: 'media_chunk', from: myCode, to: cleanTarget, pktId, pubBundle: bundle, ephPub: enc.ephPub, payload: enc.payload, ttl: 3
+        }));
+      }
+    }
+
     async function sendMessageToTarget(targetCode, type, contentOverride = null, anonymousSender = false) {
       unlockAudioOnGesture();
       if (!masterKey) return showToast('Clave maestra requerida'), false;
@@ -1485,7 +1643,8 @@
         chatsData[cleanTarget].messages.push({ data: dataObj, type: 'sent', timer, msgId: reqId, status: '⏳ SOLICITUD ENVIADA', time: timeString, reactions: [] });
         await saveLocalChats();
         if (currentTarget === cleanTarget) appendMessageToDOM(dataObj, 'sent', timer, reqId, senderLabel, '⏳ SOLICITUD ENVIADA', timeString, []);
-        await dispatchPacket(await signPacketObj({ type: 'chat_request', from: myCode, to: cleanTarget, pubBundle: bundle, ttl: 3 }));
+        const session = await ensureEphemeralSession(cleanTarget);
+        await dispatchPacket(await signPacketObj({ type: 'chat_request', from: myCode, to: cleanTarget, pubBundle: bundle, ephPub: session.myPubJwk, ttl: 3 }));
         renderChatList(); return true;
       }
 
@@ -1494,15 +1653,22 @@
       if (currentTarget === cleanTarget) appendMessageToDOM(dataObj, 'sent', timer, msgId, senderLabel, '⏳ EN ESPERA', timeString, []);
 
       try {
-        await sendKeyExchange(cleanTarget);
+        if (type !== 'text' && String(text).length > CHUNK_SIZE_CHARS) {
+          await sendChunkedMedia(cleanTarget, dataObj, bundle);
+          await rotateEphemeralSession(cleanTarget);
+          if (currentTarget === cleanTarget) updateMessageStatus(msgId, '✓ CIFRADO (CHUNKS)');
+          renderChatList(); return true;
+        }
         const pktId = 'pkt_' + Math.random().toString(36).substring(2, 11);
-        const encryptedBase64 = await encryptWithSessionKey(dataObj, cleanTarget, `${myCode}|${cleanTarget}|msg|${pktId}`);
-        await dispatchPacket(await signPacketObj({ type: 'msg', from: myCode, to: cleanTarget, pktId, pubBundle: bundle, payload: encryptedBase64, ttl: 3 }));
+        const enc = await encryptWithSessionKey(dataObj, cleanTarget, `${myCode}|${cleanTarget}|msg|${pktId}`);
+        await dispatchPacket(await signPacketObj({ type: 'msg', from: myCode, to: cleanTarget, pktId, pubBundle: bundle, ephPub: enc.ephPub, payload: enc.payload, ttl: 3 }));
+        await rotateEphemeralSession(cleanTarget);
         if (currentTarget === cleanTarget) updateMessageStatus(msgId, '✓ CIFRADO');
         renderChatList(); return true;
       } catch (e) {
         console.error(e);
-        await dispatchPacket(await signPacketObj({ type: 'chat_request', from: myCode, to: cleanTarget, pubBundle: bundle, ttl: 3 }));
+        const session = await ensureEphemeralSession(cleanTarget);
+        await dispatchPacket(await signPacketObj({ type: 'chat_request', from: myCode, to: cleanTarget, pubBundle: bundle, ephPub: session.myPubJwk, ttl: 3 }));
         showToast('Solicitud de cifrado enviada');
         if (currentTarget === cleanTarget) updateMessageStatus(msgId, '⏳ SOLICITUD');
         return true;
@@ -1520,7 +1686,7 @@
       if (!file) return;
       if (file.size > MAX_RAW_MEDIA_BYTES) {
         input.value = '';
-        return showToast('Archivo demasiado grande para el relé (máx. ~1.1 MB)');
+        return showToast('Archivo demasiado grande (máx. 6 MB)');
       }
       const reader = new FileReader();
       reader.onload = (e) => {
@@ -1591,7 +1757,7 @@
       if (draftMedia.kind === 'image') {
         const img = new Image(); img.src = draftMedia.rawDataUrl;
         img.onload = () => {
-          const canvas = document.createElement('canvas'), MAX_SIDE = 640;
+          const canvas = document.createElement('canvas'), MAX_SIDE = 960;
           let w = img.width, h = img.height;
           if (w > h && w > MAX_SIDE) { h *= MAX_SIDE / w; w = MAX_SIDE; }
           else if (h > MAX_SIDE) { w *= MAX_SIDE / h; h = MAX_SIDE; }
@@ -1602,11 +1768,11 @@
           ctx.translate(canvas.width / 2, canvas.height / 2);
           ctx.rotate((draftMedia.rotation * Math.PI) / 180);
           ctx.drawImage(img, -w / 2, -h / 2, w, h);
-          const edited = canvas.toDataURL('image/jpeg', 0.65);
+          const edited = canvas.toDataURL('image/jpeg', 0.72);
           closeMediaEditor(); sendMessage('image', edited);
         };
       } else {
-        const vid = draftMedia.rawDataUrl; closeMediaEditor(); sendMessage('video', vid); showToast('Vídeo enviado');
+        const vid = draftMedia.rawDataUrl; closeMediaEditor(); sendMessage('video', vid); showToast('Enviando vídeo cifrado...');
       }
     }
 
